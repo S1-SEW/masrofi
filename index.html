@@ -1883,13 +1883,49 @@ function parseMerchant(text, txType) {
         document.addEventListener('visibilitychange',()=>{ if(!state.pinLock?.enabled) return; if(document.hidden) lastHiddenAt=Date.now(); else if(lastHiddenAt && (Date.now()-lastHiddenAt)/1000 >= (state.pinLock.autoLockSec??60)){ openPinOverlay('unlock'); lastHiddenAt=0; } });
       }
 
-      // Hash SMS receiver
+      // Hash SMS receiver (auto-add + deduplicate)
       const hashMatch = (window.location.hash || '').match(/sms=([^&]+)/i);
       if (hashMatch) {
         try {
           const decoded = decodeURIComponent(hashMatch[1].replace(/\+/g, ' '));
-          const p = parseSingleSms(decoded);
-          if (p.status === 'ok') { parsedQueue = [p]; currentTab = 'sms'; }
+          const items = splitSmsBatch(decoded);
+          let addedCount = 0;
+
+          items.forEach((rawMsg, i) => {
+            const p = parseSingleSms(rawMsg);
+            if (p.status !== 'ok' || p.isDuplicate) return;
+            if (state.isDemo) state.isDemo = false;
+            state.transactions.unshift({
+              id: 'tx_' + Date.now() + '_' + i,
+              type: p.type,
+              amount: Number(p.amount) || 0,
+              merchant: (p.merchant || '').trim() || 'متجر غير محدد',
+              category: p.category,
+              bank: p.bank,
+              method: p.method,
+              card: p.card,
+              date: p.date,
+              time: p.time,
+              note: p.note,
+              source: 'sms_auto',
+              rawHash: p.rawHash
+            });
+            if (p.type === 'deposit' && cycleMode === 'salary') {
+              selectedCycleIndex = Math.max(0, getSalaryCycles().length - 1);
+            }
+            addedCount++;
+          });
+
+          if (addedCount > 0) {
+            saveState();
+            setTimeout(() => showToast(`تمت إضافة ${addedCount} رسالة تلقائياً`), 300);
+          } else if (items.length) {
+            parsedQueue = items.map(parseSingleSms);
+            currentTab = 'sms';
+          }
+
+          // تنظيف الهاش حتى لا تُعاد إضافة الرسالة عند التحديث
+          history.replaceState(null, '', window.location.pathname + window.location.search);
         } catch {}
       }
 
