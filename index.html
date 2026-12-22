@@ -1434,11 +1434,23 @@
       }
 
       function renderIphoneTab() {
-        const entries = Object.entries(state.customRules || {});
-        $('customRulesList').innerHTML = entries.length ? entries.map(([kw, catId]) =>
-          `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--secondary)] text-xs"><strong>${escapeHtml(kw)}</strong> → ${escapeHtml(getCategory(catId).name)} <button type="button" data-del-rule="${escapeHtml(kw)}" class="text-[var(--error)] font-bold">×</button></span>`
-        ).join('') : `<span class="text-xs text-[var(--muted-foreground)]">لا توجد قواعد مخصصة بعد.</span>`;
-              $('customRulesList').querySelectorAll('[data-del-rule]').forEach(b => b.addEventListener('click', () => { delete state.customRules[b.dataset.delRule]; saveState(); renderIphoneTab(); }));
+  const listEl = $('customRulesList');
+  if (!listEl) return;
+  const entries = Object.entries(state.customRules || {});
+  listEl.innerHTML = entries.length
+    ? entries.map(([kw, catId]) =>
+        `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--secondary)] text-xs"><strong>${escapeHtml(kw)}</strong> → ${escapeHtml(getCategory(catId).name)} <button type="button" data-del-rule="${escapeHtml(kw)}" class="text-[var(--error)] font-bold">×</button></span>`
+      ).join('')
+    : `<span class="text-xs text-[var(--muted-foreground)]">لا توجد قواعد مخصصة بعد.</span>`;
+
+  listEl.querySelectorAll('[data-del-rule]').forEach((b) => {
+    b.addEventListener('click', () => {
+      delete state.customRules[b.dataset.delRule];
+      saveState();
+      renderIphoneTab();
+    });
+  });
+}
 
       function renderSupportedBanks() {
         $('supportedBanksChips').innerHTML = BANKS.filter(b => b.name !== 'غير محدد').map(b => `<span class="px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)]">${escapeHtml(b.name)}</span>`).join('');
