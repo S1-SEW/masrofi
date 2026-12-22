@@ -275,7 +275,7 @@
         <div class="flex-1 min-w-0">
           <label for="quickSmsInput" class="sr-only">لصق سريع لرسالة بنكية</label>
           <input id="quickSmsInput" type="text"
-            placeholder="الصق رسالة شراء أو إيداع أو سحب من أي بنك سعودي (مثال: إيداع راتب 9,500 ر.س الراجحي)..."
+            placeholder="الصق رسالة شراء أو خصم قسط أو إيداع (مثال: خصم قسط تمويل القسط 947 SAR)..."
             class="w-full bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40" />
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -350,7 +350,7 @@
             </select>
             <select id="txTypeFilter" class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-2.5 py-2 text-xs focus:outline-none">
               <option value="all">كل الأنواع</option>
-              <option value="expense">مصروف / سحب</option>
+              <option value="expense">مصروف / خصم / سحب</option>
               <option value="deposit">إيداع / دخل</option>
               <option value="refund">استرداد</option>
             </select>
@@ -383,19 +383,20 @@
           <div>
             <h2 class="text-sm font-bold">المحلل الذكي لرسائل البنوك السعودية</h2>
             <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-              يفرّق تلقائياً بين <strong>الشراء/السحب</strong> و<strong>الإيداع/الراتب</strong> و<strong>الاسترداد</strong>، ويتجاهل رسائل التحقق (OTP).
+              يقرأ <strong>الخصم والأقساط</strong> و<strong>الشراء/السحب</strong> و<strong>الإيداع/الراتب</strong> و<strong>الاسترداد</strong>، ويتجاهل الرصيد المتبقي ورسائل OTP.
             </p>
           </div>
           <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium whitespace-nowrap">خصوصية 100% محلياً</span>
         </div>
 
         <textarea id="smsTextarea" rows="6"
-          placeholder="مثال:&#10;إيداع راتب&#10;بمبلغ: 8,500.00 SAR&#10;حساب: **1102&#10;مصرف الراجحي"
+          placeholder="مثال:&#10;خصم قسط تمويل&#10;من 900*101&#10;القسط 947 SAR&#10;المبلغ المتبقي 4790 SAR&#10;لـ تمويل شخصي&#10;في 26/11/26 04:33"
           class="w-full bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40"></textarea>
 
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-xs text-[var(--muted-foreground)] ml-1">جرّب نماذج:</span>
+            <button type="button" data-sample="installment" class="sample-sms-btn px-2.5 py-1 rounded-lg bg-[var(--warning)]/15 text-[var(--warning)] font-semibold text-xs hover:opacity-85 transition">خصم قسط</button>
             <button type="button" data-sample="rajhi" class="sample-sms-btn px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs hover:opacity-85 transition">الراجحي</button>
             <button type="button" data-sample="deposit" class="sample-sms-btn px-2.5 py-1 rounded-lg bg-[var(--success)]/15 text-[var(--success)] font-semibold text-xs hover:opacity-85 transition">إيداع / راتب</button>
             <button type="button" data-sample="atm" class="sample-sms-btn px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs hover:opacity-85 transition">سحب صراف</button>
@@ -508,7 +509,7 @@
           <p class="text-xs text-[var(--muted-foreground)] mt-0.5">أي متجر أو جهة تضيفها هنا يُحفظ تصنيفها للرسائل القادمة.</p>
         </div>
         <div class="flex flex-col sm:flex-row gap-2">
-          <input id="ruleKeywordInput" type="text" placeholder="اسم المتجر أو كلمة (مثال: راتب)"
+          <input id="ruleKeywordInput" type="text" placeholder="اسم المتجر أو كلمة (مثال: تمويل)"
             class="flex-1 bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2 text-xs focus:outline-none" />
           <select id="ruleCategorySelect" class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2 text-xs focus:outline-none"></select>
           <button id="addRuleBtn" type="button" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition whitespace-nowrap">إضافة قاعدة</button>
@@ -574,7 +575,7 @@
           <div class="space-y-1">
             <label for="fType" class="text-[var(--muted-foreground)] font-medium">النوع</label>
             <select id="fType" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none">
-              <option value="expense">مصروف / شراء / سحب</option>
+              <option value="expense">مصروف / خصم / سحب</option>
               <option value="deposit">إيداع / دخل (يُضاف للميزانية)</option>
               <option value="refund">استرداد / عكس عملية</option>
             </select>
@@ -588,7 +589,7 @@
 
         <div class="space-y-1">
           <label for="fMerchant" class="text-[var(--muted-foreground)] font-medium">المتجر / الجهة / المصدر</label>
-          <input id="fMerchant" type="text" required placeholder="مثال: ستاربكس، راتب، تحويل..."
+          <input id="fMerchant" type="text" required placeholder="مثال: ستاربكس، قسط تمويل، راتب..."
             class="w-full bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none" />
         </div>
 
@@ -630,7 +631,7 @@
           </div>
           <div class="space-y-1">
             <label for="fCard" class="text-[var(--muted-foreground)] font-medium">آخر 4 أرقام (اختياري)</label>
-            <input id="fCard" type="text" maxlength="6" placeholder="4321"
+            <input id="fCard" type="text" maxlength="8" placeholder="4321"
               class="w-full bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2 tabular focus:outline-none" />
           </div>
         </div>
@@ -718,6 +719,7 @@
   <script>
     (() => {
       const STORAGE_KEY = 'masrofi_sa_v1';
+      const CLEARED_KEY = 'masrofi_cleared_v1';
       const TODAY_STR = new Date().toISOString().slice(0, 10);
       const MONTHS_AR = [
         'يناير','فبراير','مارس','أبريل','مايو','يونيو',
@@ -767,7 +769,7 @@
         bills: ['stc','موبايلي','mobily','زين','zain','الكهرباء','sec','المياه','سداد','sadad','أبشر','ابشر','ايجار','إيجار'],
         health: ['النهدي','nahdi','الدواء','aldawaa','صيدلية','pharmacy','مستشفى','عيادة','clinic'],
         fun: ['نتفليكس','netflix','شاهد','shahid','يوتيوب','youtube','سبوتيفاي','spotify','بلايستيشن','playstation','نادي','جيم','gym'],
-        transfer: ['تابي','tabby','تمارا','tamara','قسط','تمويل','إحسان','احسان','زكاة']
+        transfer: ['قسط','تمويل','تابي','tamara','تمارا','إحسان','احسان','زكاة']
       };
 
       const CURRENCY_RATES_TO_SAR = {
@@ -775,11 +777,12 @@
       };
 
       const SAMPLE_SMS = {
+        installment: `خصم قسط تمويل\nمن 900*101\nالقسط 947 SAR\nالمبلغ المتبقي 4790 SAR\nلـ تمويل شخصي\nفي 26/11/26 04:33`,
         rajhi: `شراء عبر نقاط البيع\nبمبلغ: 24.50 SAR\nبطاقة: **4321 (مدى)\nلدى: Half Million\nفي: ${TODAY_STR} 08:45\nمصرف الراجحي`,
         deposit: `إشعار إيداع في الحساب\nالمبلغ: 8,500.00 SAR\nالبيان: راتب شهر ديسمبر\nحساب: **1102\nفي: ${TODAY_STR} 07:00\nمصرف الراجحي`,
         atm: `سحب نقدي من الصراف الآلي (ATM)\nالمبلغ: 500.00 SAR\nبطاقة: **4321 (مدى)\nفي: ${TODAY_STR} 17:12\nمصرف الراجحي`,
         snb: `شراء ببطاقة مدى 7712*\nمبلغ SAR 186.75\nمن Tamimi Markets\nعبر Apple Pay\nفي ${fmtDateDMY(TODAY_STR)} 11:20\nالبنك الأهلي SNB`,
-        batch: `إيداع راتب\nالمبلغ: 9,000.00 SAR\nمصرف الراجحي\n\nشراء عبر نقاط البيع\nبمبلغ: 39.00 SAR\nلدى: Starbucks\nمصرف الراجحي\n\nسحب نقدي ATM\nالمبلغ: 300.00 SAR\nفي: ${TODAY_STR} 18:00\nمصرف الراجحي\n\nرمز التحقق OTP: 739104`
+        batch: `خصم قسط تمويل\nمن 900*101\nالقسط 947 SAR\nالمبلغ المتبقي 4790 SAR\nلـ تمويل شخصي\nفي 26/11/26 04:33\n\nإيداع راتب\nالمبلغ: 9,000.00 SAR\nمصرف الراجحي\n\nرمز التحقق OTP: 739104`
       };
 
       const IDB_NAME = 'masrofi_sa_db';
@@ -838,6 +841,18 @@
         };
       }
 
+      function emptyState(preservePin = null, preserveRules = null) {
+        return {
+          updatedAt: Date.now(),
+          isDemo: false,
+          monthlyBudget: 6000,
+          categoryBudgets: { food: 1200, grocery: 1500, fuel: 600, shopping: 900, bills: 800, health: 400, fun: 400, transfer: 600, income: 0, other: 300 },
+          customRules: preserveRules || {},
+          pinLock: preservePin || { enabled: false, hash: '', salt: '', autoLockSec: 60 },
+          transactions: []
+        };
+      }
+
       function idbSaveState(snapshot) {
         return new Promise((resolve) => {
           openIdb().then((db) => {
@@ -864,6 +879,17 @@
             req.onerror = () => resolve(null);
           } catch { resolve(null); }
         });
+      }
+
+      function wasClearedByUser() {
+        try { return localStorage.getItem(CLEARED_KEY) === '1'; } catch { return false; }
+      }
+
+      function setClearedByUser(val) {
+        try {
+          if (val) localStorage.setItem(CLEARED_KEY, '1');
+          else localStorage.removeItem(CLEARED_KEY);
+        } catch {}
       }
 
       function defaultDemoData() {
@@ -893,9 +919,10 @@
         storageStatus = checkStorageEnvironment();
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return defaultDemoData();
-          return normalizeState(JSON.parse(raw));
-        } catch { return defaultDemoData(); }
+          if (raw) return normalizeState(JSON.parse(raw));
+        } catch {}
+        if (wasClearedByUser()) return emptyState();
+        return defaultDemoData();
       }
 
       let state = loadState();
@@ -906,6 +933,7 @@
 
       function saveState() {
         state.updatedAt = Date.now();
+        setClearedByUser(false);
         let savedLocal = false;
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); savedLocal = true; } catch {}
         idbSaveState(state).then((savedIdb) => {
@@ -929,7 +957,14 @@
         const fromIdbRaw = await idbLoadState();
         if (!fromIdbRaw || !Array.isArray(fromIdbRaw.transactions)) return;
         const idbState = normalizeState(fromIdbRaw);
-        if (!localState || (idbState.updatedAt || 0) > (localState.updatedAt || 0)) {
+
+        const localHasData = !!(localState && !localState.isDemo && localState.transactions.length > 0);
+        const idbHasData = !idbState.isDemo && idbState.transactions.length > 0;
+
+        if (
+          (!localState && !wasClearedByUser()) ||
+          (idbState.updatedAt || 0) > (localState?.updatedAt || 0) && (idbHasData || !localHasData)
+        ) {
           state = idbState;
           try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
           renderAll();
@@ -1007,6 +1042,7 @@
         if (/سداد|sadad/.test(low)) return 'سداد';
         if (/مدى|mada/.test(low)) return 'مدى';
         if (/stc\s*pay|urpay|barq|tiqmo|محفظتك/.test(low)) return 'محفظة إلكترونية';
+        if (/قسط|تمويل|loan|installment/.test(low)) return 'سداد';
         if (txType === 'deposit' || /حوالة|تحويل|transfer/.test(low)) return 'حوالة بنكية';
         return 'مدى';
       }
@@ -1021,8 +1057,9 @@
         let date = TODAY_STR;
         let time = new Date().toTimeString().slice(0, 5);
         let m = text.match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
-        if (m) date = `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
-        else {
+        if (m) {
+          date = `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+        } else {
           m = text.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
           if (m) {
             let y = m[3]; if (y.length === 2) y = '20' + y;
@@ -1040,27 +1077,30 @@
       }
 
       function parseAmountAndCurrency(text) {
-        const noBalance = text
-          .replace(/(?:الرصيد|رصيد|المتاح|balance|available)[^\n]{0,40}/gi, ' ')
-          .replace(/\d{2}[\/\-]\d{2}[\/\-]\d{2,4}/g, ' ')
+        const cleaned = text
+          .replace(/(?:المبلغ\s*المتبقي|الرصيد\s*المتبقي|الرصيد|رصيد|المتاح|balance|available)[^\n]*/gi, ' ')
+          .replace(/\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}/g, ' ')
           .replace(/\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}/g, ' ')
           .replace(/\d{1,2}:\d{2}/g, ' ');
-        const currPattern = '(SAR|ر\\.س|رس|ريال\\s*سعودي|ريال|USD|EUR|GBP|AED|QAR|KWD|BHD|OMR|JOD|EGP|TRY|\\$|€|£)';
+
+        const curr = '(SAR|ر\\.س|رس|ريال\\s*سعودي|ريال|USD|EUR|GBP|AED|QAR|KWD|BHD|OMR|JOD|EGP|TRY|\\$|€|£)';
         const patterns = [
-          new RegExp(`(?:المبلغ|بمبلغ|مبلغ|شراء|خصم|إيداع|ايداع|سحب|amount|total)\\s*[:\\-]?\\s*${currPattern}?\\s*([0-9][0-9,]*(?:\\.[0-9]{1,2})?)\\s*${currPattern}?`, 'i'),
-          new RegExp(`${currPattern}\\s*([0-9][0-9,]*(?:\\.[0-9]{1,2})?)`, 'i'),
-          new RegExp(`([0-9][0-9,]*(?:\\.[0-9]{1,2})?)\\s*${currPattern}`, 'i')
+          new RegExp(`(?:القسط|المبلغ|بمبلغ|مبلغ|شراء|خصم|إيداع|ايداع|سحب|amount|total)\\s*[:\\-]?\\s*${curr}?\\s*([0-9][0-9,]*(?:\\.[0-9]{1,2})?)\\s*${curr}?`, 'i'),
+          new RegExp(`([0-9][0-9,]*(?:\\.[0-9]{1,2})?)\\s*${curr}`, 'i'),
+          new RegExp(`${curr}\\s*([0-9][0-9,]*(?:\\.[0-9]{1,2})?)`, 'i')
         ];
+
         for (const re of patterns) {
-          const m = noBalance.match(re);
+          const m = cleaned.match(re);
           if (m) {
-            const numStr = re === patterns[0] ? m[2] : m[2];
-            const currRaw = re === patterns[0] ? (m[1] || m[3] || 'SAR') : m[1];
-            const amount = parseFloat(String(numStr).replace(/,/g, ''));
+            const numStr = (m[2] || m[1] || '').replace(/,/g, '');
+            const amount = parseFloat(numStr);
             if (amount > 0 && amount < 10000000) {
-              const s = String(currRaw || 'SAR').trim().toUpperCase();
-              const currency = ['SAR','ر.س','رس','ريال','ريال سعودي'].includes(s) || String(currRaw).includes('ريال') ? 'SAR'
-                : s === '$' ? 'USD' : s === '€' ? 'EUR' : s === '£' ? 'GBP' : (CURRENCY_RATES_TO_SAR[s] ? s : 'SAR');
+              const currRaw = String(m[1] || m[2] || 'SAR').toUpperCase();
+              const currency =
+                currRaw.includes('SAR') || currRaw.includes('ر') || currRaw.includes('ريال') ? 'SAR' :
+                currRaw === '$' ? 'USD' : currRaw === '€' ? 'EUR' : currRaw === '£' ? 'GBP' :
+                (CURRENCY_RATES_TO_SAR[currRaw] ? currRaw : 'SAR');
               return { amount, currency };
             }
           }
@@ -1069,8 +1109,9 @@
       }
 
       function parseMerchant(text, txType) {
-        const m = text.match(/(?:لدى|التاجر|الجهة|متجر|البيان|merchant|at|to|from)\s*[:\-]?\s*([^\n\r]+)/i);
+        const m = text.match(/(?:لدى|التاجر|الجهة|متجر|البيان|لـ|merchant|at|to|from)\s*[:\-]?\s*([^\n\r]+)/i);
         if (m && m[1].trim().length >= 2) return m[1].trim().slice(0, 60);
+        if (/قسط|تمويل/i.test(text)) return 'خصم قسط تمويل';
         if (txType === 'deposit') return /راتب|salary/i.test(text) ? 'إيداع راتب' : 'إيداع بنكي';
         if (/atm|صراف/i.test(text)) return 'سحب صراف آلي';
         return 'متجر غير محدد';
@@ -1104,10 +1145,15 @@
           (t.date === date && Math.abs(t.amount - amountSar) < 0.01 && t.merchant.toLowerCase() === merchant.toLowerCase() && t.type === txType)
         );
 
+        const remMatch = text.match(/(?:المبلغ\s*المتبقي|الرصيد\s*المتبقي|المتبقي)\s*[:\-]?\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)/i);
+        const extraNotes = [];
+        if (amtInfo.currency !== 'SAR') extraNotes.push(`الأصلي: ${amtInfo.amount} ${amtInfo.currency}`);
+        if (remMatch) extraNotes.push(`المتبقي: ${remMatch[1]} SAR`);
+
         return {
           status: 'ok', selected: !isDuplicate, isDuplicate, type: txType,
           amount: amountSar, merchant, category, bank, method, card, date, time,
-          note: amtInfo.currency !== 'SAR' ? `الأصلي: ${amtInfo.amount} ${amtInfo.currency}` : '',
+          note: extraNotes.join(' · '),
           rawHash, raw
         };
       }
@@ -1385,7 +1431,7 @@
             <div class="flex items-center justify-between gap-2">
               <label class="flex items-center gap-2 cursor-pointer font-bold">
                 <input type="checkbox" data-pidx="${idx}" class="parsed-check accent-[var(--primary)]" ${item.selected ? 'checked' : ''} />
-                <span>${item.type === 'deposit' ? 'إيداع / دخل' : item.type === 'refund' ? 'استرداد' : 'مصروف / سحب'}</span>
+                <span>${item.type === 'deposit' ? 'إيداع / دخل' : item.type === 'refund' ? 'استرداد' : 'مصروف / خصم / سحب'}</span>
                 ${item.isDuplicate ? '<span class="text-xs px-2 py-0.5 rounded-full bg-[var(--warning)]/20 text-[var(--warning)]">مكررة محتملة</span>' : ''}
               </label>
               <span class="tabular text-[var(--muted-foreground)]">${escapeHtml(item.date)} ${escapeHtml(item.time)}</span>
@@ -1396,6 +1442,7 @@
               <select data-pidx="${idx}" data-pfield="category" class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-2 py-1.5">${catOpts}</select>
               <select data-pidx="${idx}" data-pfield="bank" class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-2 py-1.5">${bankOpts}</select>
             </div>
+            ${item.note ? `<div class="text-[var(--muted-foreground)]">${escapeHtml(item.note)}</div>` : ''}
           </div>`;
         }).join('');
         listEl.querySelectorAll('.parsed-check').forEach(cb => cb.addEventListener('change', () => { parsedQueue[Number(cb.dataset.pidx)].selected = cb.checked; renderParsedResults(); }));
@@ -1434,23 +1481,14 @@
       }
 
       function renderIphoneTab() {
-  const listEl = $('customRulesList');
-  if (!listEl) return;
-  const entries = Object.entries(state.customRules || {});
-  listEl.innerHTML = entries.length
-    ? entries.map(([kw, catId]) =>
-        `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--secondary)] text-xs"><strong>${escapeHtml(kw)}</strong> → ${escapeHtml(getCategory(catId).name)} <button type="button" data-del-rule="${escapeHtml(kw)}" class="text-[var(--error)] font-bold">×</button></span>`
-      ).join('')
-    : `<span class="text-xs text-[var(--muted-foreground)]">لا توجد قواعد مخصصة بعد.</span>`;
-
-  listEl.querySelectorAll('[data-del-rule]').forEach((b) => {
-    b.addEventListener('click', () => {
-      delete state.customRules[b.dataset.delRule];
-      saveState();
-      renderIphoneTab();
-    });
-  });
-}
+        const listEl = $('customRulesList');
+        if (!listEl) return;
+        const entries = Object.entries(state.customRules || {});
+        listEl.innerHTML = entries.length ? entries.map(([kw, catId]) =>
+          `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--secondary)] text-xs"><strong>${escapeHtml(kw)}</strong> → ${escapeHtml(getCategory(catId).name)} <button type="button" data-del-rule="${escapeHtml(kw)}" class="text-[var(--error)] font-bold">×</button></span>`
+        ).join('') : `<span class="text-xs text-[var(--muted-foreground)]">لا توجد قواعد مخصصة بعد.</span>`;
+        listEl.querySelectorAll('[data-del-rule]').forEach(b => b.addEventListener('click', () => { delete state.customRules[b.dataset.delRule]; saveState(); renderIphoneTab(); }));
+      }
 
       function renderSupportedBanks() {
         $('supportedBanksChips').innerHTML = BANKS.filter(b => b.name !== 'غير محدد').map(b => `<span class="px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)]">${escapeHtml(b.name)}</span>`).join('');
@@ -1566,9 +1604,24 @@
         $('exportJsonBtn').addEventListener('click', handleJsonExport); $('bannerExportJsonBtn').addEventListener('click', handleJsonExport);
         $('importJsonInput').addEventListener('change', handleJsonImport); $('bannerImportJsonInput').addEventListener('change', handleJsonImport);
 
-        const clearAction = () => openConfirm('مسح جميع البيانات؟', 'سيتم حذف جميع العمليات المسجلة.', () => { state.isDemo=false; state.transactions=[]; saveState(); renderAll(); showToast('تم المسح'); });
+        const clearAction = () => openConfirm('مسح جميع البيانات؟', 'سيتم حذف جميع العمليات المسجلة ولن تعود البيانات التجريبية تلقائياً.', () => {
+          state = emptyState(state.pinLock, state.customRules);
+          setClearedByUser(true);
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+          idbSaveState(state);
+          renderAll();
+          showToast('تم المسح');
+        });
         $('clearAllDataBtn').addEventListener('click', clearAction); $('clearSampleQuickBtn').addEventListener('click', clearAction);
-        $('restoreDemoBtn').addEventListener('click', () => { state = defaultDemoData(); saveState(); renderAll(); showToast('تم تحميل التجريبية'); });
+        $('restoreDemoBtn').addEventListener('click', () => {
+          const demo = defaultDemoData();
+          demo.pinLock = state.pinLock;
+          demo.customRules = state.customRules;
+          state = demo;
+          saveState();
+          renderAll();
+          showToast('تم تحميل التجريبية');
+        });
 
         $('closeTxModalBtn').addEventListener('click', closeTxModal); $('cancelTxBtn').addEventListener('click', closeTxModal);
         $('txForm').addEventListener('submit', e => {
@@ -1631,7 +1684,7 @@
         document.querySelectorAll('.pin-key').forEach(b=>b.addEventListener('click',()=>{ if(pinBuffer.length<4){ pinBuffer+=b.dataset.pinKey; updatePinDots(false); if(pinBuffer.length===4){ const v=pinBuffer; setTimeout(()=>handlePinComplete(v),90); } } }));
         $('pinBackspaceBtn').addEventListener('click',()=>{ pinBuffer=pinBuffer.slice(0,-1); updatePinDots(false); });
         $('pinCancelBtn').addEventListener('click',()=>{ if(pinMode!=='unlock') closePinOverlay(); });
-        $('pinForgotBtn').addEventListener('click',()=>openConfirm('إعادة تعيين؟','مسح البيانات والرمز؟',()=>{ state=defaultDemoData(); saveState(); closePinOverlay(); updatePinUi(); renderAll(); }));
+        $('pinForgotBtn').addEventListener('click',()=>openConfirm('إعادة تعيين؟','مسح البيانات والرمز؟',()=>{ state=emptyState(); setClearedByUser(true); saveState(); closePinOverlay(); updatePinUi(); renderAll(); }));
         $('pinEnableBtn').addEventListener('click',()=>openPinOverlay('create'));
         $('quickEnablePinBtn').addEventListener('click',()=>openPinOverlay('create'));
         $('dismissPinBannerBtn').addEventListener('click',()=>{ pinBannerDismissed=true; updatePinUi(); });
