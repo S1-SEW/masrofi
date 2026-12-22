@@ -279,7 +279,7 @@
         <div class="flex-1 min-w-0">
           <label for="quickSmsInput" class="sr-only">لصق سريع لرسالة بنكية</label>
           <input id="quickSmsInput" type="text"
-            placeholder="الصق رسالة شراء أو خصم قسط أو إيداع (مثال: خصم قسط تمويل القسط 947 SAR)..."
+            placeholder="الصق رسالة شراء أو خصم قسط أو إيداع (مثال: خصم فيزا مدى بـ 150 SAR)..."
             class="w-full bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40" />
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -387,14 +387,14 @@
           <div>
             <h2 class="text-sm font-bold">المحلل الذكي لرسائل البنوك السعودية</h2>
             <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-              يقرأ <strong>الخصم والأقساط</strong> و<strong>الشراء/السحب</strong> و<strong>الإيداع/الراتب</strong> و<strong>الاسترداد</strong>، ويتجاهل الرصيد المتبقي ورسائل OTP.
+              يقرأ <strong>الخصم والأقساط</strong> و<strong>الشراء/السحب</strong> و<strong>الإيداع/الراتب</strong> و<strong>فيزا مدى بـ</strong> و<strong>الاسترداد</strong>، ويتجاهل الرصيد المتبقي ورسائل OTP.
             </p>
           </div>
           <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium whitespace-nowrap">خصوصية 100% محلياً</span>
         </div>
 
         <textarea id="smsTextarea" rows="6"
-          placeholder="مثال:&#10;خصم قسط تمويل&#10;من 900*101&#10;القسط 947 SAR&#10;المبلغ المتبقي 4790 SAR&#10;لـ تمويل شخصي&#10;في 26/11/26 04:33"
+          placeholder="مثال:&#10;سحب فيزا مدى بـ 150 SAR&#10;لدى: بنده&#10;في 22/12/26 09:15&#10;&#10;أو:&#10;إيداع فيزا مدى بـ 8500 SAR"
           class="w-full bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40"></textarea>
 
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -403,7 +403,7 @@
             <button type="button" data-sample="installment" class="sample-sms-btn px-2.5 py-1 rounded-lg bg-[var(--warning)]/15 text-[var(--warning)] font-semibold text-xs hover:opacity-85 transition">خصم قسط</button>
             <button type="button" data-sample="rajhi" class="sample-sms-btn px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs hover:opacity-85 transition">الراجحي</button>
             <button type="button" data-sample="deposit" class="sample-sms-btn px-2.5 py-1 rounded-lg bg-[var(--success)]/15 text-[var(--success)] font-semibold text-xs hover:opacity-85 transition">إيداع / راتب</button>
-            <button type="button" data-sample="atm" class="sample-sms-btn px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs hover:opacity-85 transition">سحب صراف</button>
+            <button type="button" data-sample="atm" class="sample-sms-btn px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs hover:opacity-85 transition">سحب فيزا مدى</button>
             <button type="button" data-sample="snb" class="sample-sms-btn px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs hover:opacity-85 transition">الأهلي SNB</button>
             <button type="button" data-sample="batch" class="sample-sms-btn px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs hover:opacity-85 transition">دفعة منوعة</button>
           </div>
@@ -783,10 +783,10 @@
       const SAMPLE_SMS = {
         installment: `خصم قسط تمويل\nمن 900*101\nالقسط 947 SAR\nالمبلغ المتبقي 4790 SAR\nلـ تمويل شخصي\nفي 26/11/26 04:33`,
         rajhi: `شراء عبر نقاط البيع\nبمبلغ: 24.50 SAR\nبطاقة: **4321 (مدى)\nلدى: Half Million\nفي: ${TODAY_STR} 08:45\nمصرف الراجحي`,
-        deposit: `إشعار إيداع في الحساب\nالمبلغ: 8,500.00 SAR\nالبيان: راتب شهر ديسمبر\nحساب: **1102\nفي: ${TODAY_STR} 07:00\nمصرف الراجحي`,
-        atm: `سحب نقدي من الصراف الآلي (ATM)\nالمبلغ: 500.00 SAR\nبطاقة: **4321 (مدى)\nفي: ${TODAY_STR} 17:12\nمصرف الراجحي`,
+        deposit: `إشعار إيداع في الحساب\nإيداع فيزا مدى بـ 8,500.00 SAR\nالبيان: راتب شهر ديسمبر\nفي: ${TODAY_STR} 07:00\nمصرف الراجحي`,
+        atm: `سحب فيزا مدى بـ 500.00 SAR\nلدى: صراف آلي\nفي: ${TODAY_STR} 17:12\nمصرف الراجحي`,
         snb: `شراء ببطاقة مدى 7712*\nمبلغ SAR 186.75\nمن Tamimi Markets\nعبر Apple Pay\nفي ${fmtDateDMY(TODAY_STR)} 11:20\nالبنك الأهلي SNB`,
-        batch: `خصم قسط تمويل\nمن 900*101\nالقسط 947 SAR\nالمبلغ المتبقي 4790 SAR\nلـ تمويل شخصي\nفي 26/11/26 04:33\n\nإيداع راتب\nالمبلغ: 9,000.00 SAR\nمصرف الراجحي\n\nرمز التحقق OTP: 739104`
+        batch: `سحب فيزا مدى بـ 150 SAR\nلدى: بنده\nفي 26/11/26 04:33\n\nإيداع فيزا مدى بـ 9,000.00 SAR\nمصرف الراجحي\n\nرمز التحقق OTP: 739104`
       };
 
       const IDB_NAME = 'masrofi_sa_db';
@@ -1046,7 +1046,7 @@
         if (/atm|صراف/.test(low)) return 'صراف ATM';
         if (/apple\s*pay|آبل\s*باي|ابل\s*باي/.test(low)) return 'Apple Pay';
         if (/سداد|sadad/.test(low)) return 'سداد';
-        if (/مدى|mada/.test(low)) return 'مدى';
+        if (/فيزا\s*مدى|مدى|mada/.test(low)) return 'مدى';
         if (/stc\s*pay|urpay|barq|tiqmo|محفظتك/.test(low)) return 'محفظة إلكترونية';
         if (/قسط|تمويل|loan|installment/.test(low)) return 'سداد';
         if (txType === 'deposit' || /حوالة|تحويل|transfer/.test(low)) return 'حوالة بنكية';
@@ -1091,7 +1091,7 @@
 
         const curr = '(SAR|ر\\.س|رس|ريال\\s*سعودي|ريال|USD|EUR|GBP|AED|QAR|KWD|BHD|OMR|JOD|EGP|TRY|\\$|€|£)';
         const patterns = [
-          new RegExp(`(?:القسط|المبلغ|بمبلغ|مبلغ|شراء|خصم|إيداع|ايداع|سحب|amount|total)\\s*[:\\-]?\\s*${curr}?\\s*([0-9][0-9,]*(?:\\.[0-9]{1,2})?)\\s*${curr}?`, 'i'),
+          new RegExp(`(?:فيزا\\s*مدى\\s*بـ?|القسط|المبلغ|بمبلغ|مبلغ|شراء|خصم|إيداع|ايداع|سحب|amount|total)\\s*[:\\-]?\\s*${curr}?\\s*([0-9][0-9,]*(?:\\.[0-9]{1,2})?)\\s*${curr}?`, 'i'),
           new RegExp(`([0-9][0-9,]*(?:\\.[0-9]{1,2})?)\\s*${curr}`, 'i'),
           new RegExp(`${curr}\\s*([0-9][0-9,]*(?:\\.[0-9]{1,2})?)`, 'i')
         ];
@@ -1118,8 +1118,8 @@
         const m = text.match(/(?:لدى|التاجر|الجهة|متجر|البيان|لـ|merchant|at|to|from)\s*[:\-]?\s*([^\n\r]+)/i);
         if (m && m[1].trim().length >= 2) return m[1].trim().slice(0, 60);
         if (/قسط|تمويل/i.test(text)) return 'خصم قسط تمويل';
-        if (txType === 'deposit') return /راتب|salary/i.test(text) ? 'إيداع راتب' : 'إيداع بنكي';
-        if (/atm|صراف/i.test(text)) return 'سحب صراف آلي';
+        if (txType === 'deposit') return /راتب|salary/i.test(text) ? 'إيداع راتب' : 'إيداع فيزا مدى';
+        if (/فيزا\s*مدى|atm|صراف/i.test(text)) return 'سحب فيزا مدى';
         return 'متجر غير محدد';
       }
 
