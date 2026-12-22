@@ -114,7 +114,7 @@
         </div>
         <div class="min-w-0">
           <h1 class="text-base font-bold leading-tight truncate">مصروفي</h1>
-          <p class="text-xs text-[var(--muted-foreground)] truncate">متابعة المصاريف ورسائل البنوك السعودية</p>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">متابعة المصاريف والإيداعات ورسائل البنوك السعودية</p>
         </div>
       </div>
 
@@ -131,7 +131,7 @@
         </button>
       </div>
 
-      <!-- Quick Lock Button (visible when PIN enabled) -->
+      <!-- Quick Lock Button -->
       <button id="headerLockBtn" type="button" aria-label="قفل التطبيق" title="قفل التطبيق"
         class="hidden w-9 h-9 rounded-xl bg-[var(--card)] border border-[var(--border)] flex items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] transition shrink-0">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -211,7 +211,7 @@
       <button id="clearSampleQuickBtn" type="button" class="text-[var(--link)] font-semibold hover:underline">مسحها والبدء من الصفر</button>
     </div>
 
-    <!-- PIN Lock Setup Prompt (shown when PIN is not set) -->
+    <!-- PIN Lock Setup Prompt -->
     <div id="pinSetupBanner" class="hidden rounded-2xl bg-[var(--card)] border border-[var(--border)] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
       <div class="flex items-center gap-2 text-[var(--muted-foreground)]">
         <svg class="w-4 h-4 text-[var(--primary)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -246,7 +246,7 @@
             <span id="kpiMonthCount" class="tabular">0 عمليات</span>
           </div>
           <div class="text-xl sm:text-2xl font-bold tabular text-[var(--foreground)]"><span id="kpiMonthAmount">0</span> <span class="text-xs font-medium text-[var(--muted-foreground)]">ر.س</span></div>
-          <div id="kpiMonthRefund" class="text-xs text-[var(--muted-foreground)]">صافي بعد الاستردادات</div>
+          <div id="kpiMonthDeposits" class="text-xs text-[var(--success)] tabular font-medium">إيداعات الشهر: 0 ر.س</div>
         </div>
 
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-1.5">
@@ -275,7 +275,7 @@
         <div class="flex-1 min-w-0">
           <label for="quickSmsInput" class="sr-only">لصق سريع لرسالة بنكية</label>
           <input id="quickSmsInput" type="text"
-            placeholder="الصق رسالة شراء من أي بنك سعودي (مثال: شراء 45 ر.س لدى ستاربكس الراجحي)..."
+            placeholder="الصق رسالة شراء أو إيداع أو سحب من أي بنك سعودي (مثال: إيداع راتب 9,500 ر.س الراجحي)..."
             class="w-full bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40" />
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -292,7 +292,6 @@
 
       <!-- Charts Row -->
       <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
-        <!-- Daily Bar Chart -->
         <div class="lg:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 min-w-0">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -304,7 +303,6 @@
           <div id="dailyChartContainer" class="w-full overflow-x-auto no-scrollbar"></div>
         </div>
 
-        <!-- Category Donut Chart -->
         <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 min-w-0">
           <div class="flex items-center justify-between gap-2">
             <h2 class="text-sm font-bold">توزيع المصاريف</h2>
@@ -343,14 +341,20 @@
             <input id="txSearch" type="search" placeholder="ابحث باسم المتجر، البنك، المبلغ، أو الملاحظة..."
               class="w-full bg-[var(--background)] border border-[var(--border)] rounded-xl pr-9 pl-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40" />
           </div>
-          <div class="flex items-center gap-2">
-            <select id="txScope" class="flex-1 sm:flex-none bg-[var(--background)] border border-[var(--border)] rounded-xl px-2.5 py-2 text-xs focus:outline-none">
+          <div class="flex items-center gap-2 flex-wrap">
+            <select id="txScope" class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-2.5 py-2 text-xs focus:outline-none">
               <option value="month">هذا الشهر</option>
               <option value="today">اليوم فقط</option>
               <option value="week">آخر 7 أيام</option>
               <option value="all">كل الفترات</option>
             </select>
-            <select id="txBankFilter" class="flex-1 sm:flex-none bg-[var(--background)] border border-[var(--border)] rounded-xl px-2.5 py-2 text-xs focus:outline-none">
+            <select id="txTypeFilter" class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-2.5 py-2 text-xs focus:outline-none">
+              <option value="all">كل الأنواع</option>
+              <option value="expense">مصروف / سحب</option>
+              <option value="deposit">إيداع / دخل</option>
+              <option value="refund">استرداد</option>
+            </select>
+            <select id="txBankFilter" class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-2.5 py-2 text-xs focus:outline-none">
               <option value="all">كل البنوك</option>
             </select>
             <button id="exportCsvBtn" type="button" title="تصدير CSV"
@@ -359,17 +363,14 @@
             </button>
           </div>
         </div>
-        <!-- Category Chips -->
         <div id="txCategoryChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
       </div>
 
-      <!-- Summary bar -->
       <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs">
         <span id="txSummaryCount" class="text-[var(--muted-foreground)] tabular">0 عملية</span>
-        <span id="txSummaryTotal" class="font-bold tabular">الإجمالي: 0 ر.س</span>
+        <span id="txSummaryTotal" class="font-bold tabular">صافي المصروف: 0 ر.س</span>
       </div>
 
-      <!-- List -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
         <div id="fullTransactionsList" class="divide-y divide-[var(--border)]"></div>
       </div>
@@ -382,24 +383,24 @@
           <div>
             <h2 class="text-sm font-bold">المحلل الذكي لرسائل البنوك السعودية</h2>
             <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-              الصق رسالة واحدة أو عدة رسائل دفعة واحدة (افصل بينها بسطر فارغ). يتعرف على أغلب البنوك السعودية والمحافظ، ويستخرج المبلغ والمتجر والتاريخ ويصنفها تلقائياً مع تجاهل رسائل التحقق (OTP).
+              يفرّق تلقائياً بين <strong>الشراء/السحب</strong> و<strong>الإيداع/الراتب</strong> و<strong>الاسترداد</strong>، ويتجاهل رسائل التحقق (OTP).
             </p>
           </div>
           <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium whitespace-nowrap">خصوصية 100% محلياً</span>
         </div>
 
         <textarea id="smsTextarea" rows="6"
-          placeholder="مثال:&#10;شراء عبر نقاط البيع&#10;بمبلغ: 48.50 SAR&#10;بطاقة: **4321 (مدى)&#10;لدى: Starbucks&#10;في: 2026-12-22 09:14&#10;الرصيد: 4,210.30 SAR"
+          placeholder="مثال:&#10;إيداع راتب&#10;بمبلغ: 8,500.00 SAR&#10;حساب: **1102&#10;مصرف الراجحي"
           class="w-full bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40"></textarea>
 
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-xs text-[var(--muted-foreground)] ml-1">جرّب نماذج:</span>
             <button type="button" data-sample="rajhi" class="sample-sms-btn px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs hover:opacity-85 transition">الراجحي</button>
+            <button type="button" data-sample="deposit" class="sample-sms-btn px-2.5 py-1 rounded-lg bg-[var(--success)]/15 text-[var(--success)] font-semibold text-xs hover:opacity-85 transition">إيداع / راتب</button>
+            <button type="button" data-sample="atm" class="sample-sms-btn px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs hover:opacity-85 transition">سحب صراف</button>
             <button type="button" data-sample="snb" class="sample-sms-btn px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs hover:opacity-85 transition">الأهلي SNB</button>
-            <button type="button" data-sample="alinma" class="sample-sms-btn px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs hover:opacity-85 transition">الإنماء</button>
-            <button type="button" data-sample="stcpay" class="sample-sms-btn px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs hover:opacity-85 transition">stc pay</button>
-            <button type="button" data-sample="batch" class="sample-sms-btn px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs hover:opacity-85 transition">دفعة + OTP</button>
+            <button type="button" data-sample="batch" class="sample-sms-btn px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs hover:opacity-85 transition">دفعة منوعة</button>
           </div>
           <div class="flex items-center gap-2">
             <button id="clearSmsBtn" type="button" class="px-3 py-2 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold hover:opacity-85 transition">مسح</button>
@@ -408,7 +409,6 @@
         </div>
       </div>
 
-      <!-- Parsed Preview Area -->
       <div id="parsedResultsContainer" class="hidden space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 px-1">
           <div class="text-xs font-bold" id="parsedSummaryText">نتائج التحليل</div>
@@ -420,22 +420,19 @@
         <div id="parsedCardsList" class="space-y-2.5"></div>
       </div>
 
-      <!-- Supported Banks Chips -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
         <h3 class="text-xs font-bold">البنوك والمحافظ المدعومة تلقائياً</h3>
         <div id="supportedBanksChips" class="flex flex-wrap gap-1.5 text-xs"></div>
-        <p class="text-xs text-[var(--muted-foreground)]">يدعم أيضاً أي رسالة شراء أو مدى أو Apple Pay أو فيزا/ماستركارد أو سداد بالعربية والإنجليزية، ويحوّل الأرقام العربية (١٢٣) تلقائياً، ويدعم العملات الأجنبية (USD/EUR/AED...).</p>
       </div>
     </section>
 
     <!-- ==================== TAB 4: BUDGET ==================== -->
     <section id="tab-budget" class="tab-panel hidden space-y-4 fade-in">
-      <!-- Total Monthly Budget -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-sm font-bold">الميزانية الشهرية الإجمالية</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">حدد سقف صرفك الشهري لمتابعة المتبقي والمتوسط اليومي المسموح</p>
+            <p class="text-xs text-[var(--muted-foreground)]">إيداعات الشهر تُضاف تلقائياً إلى رصيد الميزانية المتاح للشهر، والاستردادات تُخصم من المصروف</p>
           </div>
           <div class="flex items-center gap-2">
             <input id="monthlyBudgetInput" type="number" min="100" step="100"
@@ -445,13 +442,12 @@
               class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">حفظ</button>
           </div>
         </div>
-        <div id="budgetOverviewStats" class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1"></div>
+        <div id="budgetOverviewStats" class="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-1"></div>
         <div class="w-full h-2.5 rounded-full bg-[var(--secondary)] overflow-hidden">
           <div id="totalBudgetProgressBar" class="h-full rounded-full transition-all duration-300"></div>
         </div>
       </div>
 
-      <!-- Category Limits -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <div>
@@ -467,7 +463,6 @@
 
     <!-- ==================== TAB 5: iPHONE & SETTINGS ==================== -->
     <section id="tab-iphone" class="tab-panel hidden space-y-4 fade-in">
-      <!-- App PIN Lock Card -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
@@ -499,71 +494,21 @@
         </div>
       </div>
 
-      <!-- iOS Shortcuts Automation Guide -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
-        <div class="flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-bold">كيف تخلي الآيفون يسحب رسائل البنك تلقائياً؟</h2>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-              بسبب حماية خصوصية iOS، آبل تمنع أي تطبيق من قراءة SMS مباشرة بالخلفية — لكن تطبيق <strong>الاختصارات (Shortcuts)</strong> الرسمي من آبل يحلها بسهولة وأمان:
-            </p>
-          </div>
+        <h2 class="text-sm font-bold">ربط رسائل البنوك في الآيفون (Shortcuts)</h2>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <code id="shortcutUrlPreview" dir="ltr" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs break-all">https://s1-sew.github.io/masrofi/#sms=[URL Encoded Text]</code>
+          <button id="copyUrlPatternBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold hover:opacity-85 transition">نسخ الصيغة</button>
         </div>
-
-        <ol class="space-y-2.5 text-xs leading-relaxed">
-          <li class="flex gap-3 p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-            <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold shrink-0 tabular">1</span>
-            <div>
-              <div class="font-bold">افتح تطبيق «الاختصارات / Shortcuts» في الآيفون</div>
-              <div class="text-[var(--muted-foreground)] mt-0.5">اختر تبويب <strong>التحكم التلقائي (Automation)</strong> من الأسفل، ثم اضغط <strong>+</strong> ← <strong>رسالة (Message)</strong>.</div>
-            </div>
-          </li>
-          <li class="flex gap-3 p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-            <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold shrink-0 tabular">2</span>
-            <div class="space-y-2 min-w-0 flex-1">
-              <div class="font-bold">حط كلمة الفلتر في «الرسالة تحتوي على (Message Contains)»</div>
-              <div class="text-[var(--muted-foreground)]">سوي أتمتة لكلمات الشراء الأساسية (أو انسخ القائمة تحت ووزعها على أتمتتين مثل: «شراء» و«خصم» و«Purchase»)، وتأكد تختار <strong>تشغيل فوراً (Run Immediately)</strong> وتوقف خيار «الإشعار عند التشغيل».</div>
-              <div class="flex flex-wrap items-center gap-2">
-                <code class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs">شراء، خصم، مدى، سداد، Apple Pay، Purchase، POS</code>
-                <button id="copyKeywordsBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold hover:opacity-85 transition">نسخ الكلمات</button>
-              </div>
-            </div>
-          </li>
-          <li class="flex gap-3 p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-            <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold shrink-0 tabular">3</span>
-            <div class="space-y-1.5">
-              <div class="font-bold">اربط الإجراء بتطبيق «مصروفي» (تشفير محلي 100%)</div>
-              <div class="text-[var(--muted-foreground)]">
-                إذا رفعت هذا الملف على استضافة مجانية خاصة فيك (مثل GitHub Pages أو Cloudflare Pages أو Netlify) وأضفته لشاشتك الرئيسية في الآيفون:
-                في الإجراء اختر <strong>ترميز URL (URL Encode)</strong> لمحتوى الرسالة، ثم <strong>فتح عنوان URL (Open URLs)</strong> بهذا الشكل:
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <code id="shortcutUrlPreview" dir="ltr" class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs break-all">https://your-site.pages.dev/masrofi.html#sms=[URL Encoded Text]</code>
-                <button id="copyUrlPatternBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold hover:opacity-85 transition">نسخ الصيغة</button>
-              </div>
-              <div class="text-[var(--muted-foreground)]">
-                استخدام علامة <code>#sms=</code> يعني إن نص الرسالة يُقرأ داخل Safari على جوالك فقط <strong>ولا يُرسل لأي سيرفر خارجي</strong>. أول ما تفتح الرابط، يلتقط «مصروفي» الرسالة تلقائياً ويستخرج المبلغ والمتجر والتصنيف!
-              </div>
-            </div>
-          </li>
-          <li class="flex gap-3 p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-            <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold shrink-0 tabular">4</span>
-            <div>
-              <div class="font-bold">بديل فوري بدون فتح الرابط</div>
-              <div class="text-[var(--muted-foreground)] mt-0.5">تقدر تخلي الاختصار ينسخ نص الرسالة أو يجمعها في ملاحظة، وفي نهاية اليوم أو الأسبوع تلصقها كلها دفعة واحدة في تبويب <strong>«سحب الرسائل»</strong> ويفصلها ويصنفها في ثوانٍ.</div>
-            </div>
-          </li>
-        </ol>
       </div>
 
-      <!-- Custom Merchant Categorization Rules -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
         <div>
           <h2 class="text-sm font-bold">قواعد التصنيف المخصصة (يتعلم منك)</h2>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">أي متجر تضيفه هنا أو تعدل تصنيفه يُحفظ تلقائياً لتصنيف رسائله القادمة مباشرة.</p>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">أي متجر أو جهة تضيفها هنا يُحفظ تصنيفها للرسائل القادمة.</p>
         </div>
         <div class="flex flex-col sm:flex-row gap-2">
-          <input id="ruleKeywordInput" type="text" placeholder="اسم المتجر أو كلمة (مثال: بقالة الحي)"
+          <input id="ruleKeywordInput" type="text" placeholder="اسم المتجر أو كلمة (مثال: راتب)"
             class="flex-1 bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2 text-xs focus:outline-none" />
           <select id="ruleCategorySelect" class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2 text-xs focus:outline-none"></select>
           <button id="addRuleBtn" type="button" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition whitespace-nowrap">إضافة قاعدة</button>
@@ -571,7 +516,6 @@
         <div id="customRulesList" class="flex flex-wrap gap-2"></div>
       </div>
 
-      <!-- Backup / Restore / Reset -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
         <h2 class="text-sm font-bold">البيانات والنسخ الاحتياطي</h2>
         <div class="flex flex-wrap gap-2">
@@ -630,7 +574,8 @@
           <div class="space-y-1">
             <label for="fType" class="text-[var(--muted-foreground)] font-medium">النوع</label>
             <select id="fType" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none">
-              <option value="expense">مصروف / شراء</option>
+              <option value="expense">مصروف / شراء / سحب</option>
+              <option value="deposit">إيداع / دخل (يُضاف للميزانية)</option>
               <option value="refund">استرداد / عكس عملية</option>
             </select>
           </div>
@@ -642,8 +587,8 @@
         </div>
 
         <div class="space-y-1">
-          <label for="fMerchant" class="text-[var(--muted-foreground)] font-medium">المتجر / الجهة</label>
-          <input id="fMerchant" type="text" required placeholder="مثال: ستاربكس، بنده، ساسكو..."
+          <label for="fMerchant" class="text-[var(--muted-foreground)] font-medium">المتجر / الجهة / المصدر</label>
+          <input id="fMerchant" type="text" required placeholder="مثال: ستاربكس، راتب، تحويل..."
             class="w-full bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none" />
         </div>
 
@@ -671,7 +616,7 @@
 
         <div class="grid grid-cols-2 gap-2.5">
           <div class="space-y-1">
-            <label for="fMethod" class="text-[var(--muted-foreground)] font-medium">طريقة الدفع</label>
+            <label for="fMethod" class="text-[var(--muted-foreground)] font-medium">طريقة الدفع / الإيداع</label>
             <select id="fMethod" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none">
               <option value="مدى">مدى</option>
               <option value="Apple Pay">Apple Pay</option>
@@ -679,6 +624,7 @@
               <option value="محفظة إلكترونية">محفظة إلكترونية</option>
               <option value="سداد">سداد</option>
               <option value="حوالة بنكية">حوالة بنكية</option>
+              <option value="صراف ATM">صراف ATM</option>
               <option value="كاش">كاش</option>
             </select>
           </div>
@@ -697,7 +643,7 @@
 
         <label class="flex items-center gap-2 pt-0.5 text-[var(--muted-foreground)] cursor-pointer">
           <input id="fSaveRule" type="checkbox" class="accent-[var(--primary)]" />
-          <span>احفظ تصنيف هذا المتجر للرسائل القادمة تلقائياً</span>
+          <span>احفظ تصنيف هذه الجهة للرسائل القادمة تلقائياً</span>
         </label>
 
         <div class="flex items-center justify-between gap-2 pt-2">
@@ -711,7 +657,7 @@
     </div>
   </div>
 
-  <!-- In-page Confirmation Modal -->
+  <!-- Confirmation Modal -->
   <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
     <div class="bg-[var(--card)] border border-[var(--border)] w-full max-w-sm rounded-2xl p-5 space-y-4 fade-in">
       <div class="space-y-1">
@@ -725,7 +671,7 @@
     </div>
   </div>
 
-  <!-- PIN Lock Screen / Keypad Overlay -->
+  <!-- PIN Lock Screen -->
   <div id="pinLockScreen" class="hidden fixed inset-0 z-[60] bg-[var(--background)] flex flex-col items-center justify-center p-6 select-none">
     <div class="w-full max-w-xs flex flex-col items-center gap-6 fade-in">
       <div class="flex flex-col items-center gap-2 text-center">
@@ -736,7 +682,6 @@
         <p id="pinScreenSub" class="text-xs text-[var(--muted-foreground)]">أدخل رمز القفل المكوّن من 4 أرقام</p>
       </div>
 
-      <!-- 4 Dots -->
       <div id="pinDotsWrap" class="flex items-center gap-4" dir="ltr">
         <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-[var(--border)] transition-all"></span>
         <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-[var(--border)] transition-all"></span>
@@ -746,7 +691,6 @@
 
       <div id="pinErrorMsg" class="h-4 text-xs font-medium text-[var(--error)]"></div>
 
-      <!-- 3x4 Keypad -->
       <div dir="ltr" class="grid grid-cols-3 gap-4 w-full max-w-[260px]">
         <button type="button" data-pin-key="1" class="pin-key h-16 rounded-full bg-[var(--card)] border border-[var(--border)] text-xl font-semibold tabular hover:bg-[var(--secondary)] active:scale-95 transition">1</button>
         <button type="button" data-pin-key="2" class="pin-key h-16 rounded-full bg-[var(--card)] border border-[var(--border)] text-xl font-semibold tabular hover:bg-[var(--secondary)] active:scale-95 transition">2</button>
@@ -773,9 +717,6 @@
 
   <script>
     (() => {
-      // ============================================================
-      // 1. CONSTANTS & REFERENCE DATA
-      // ============================================================
       const STORAGE_KEY = 'masrofi_sa_v1';
       const TODAY_STR = new Date().toISOString().slice(0, 10);
       const MONTHS_AR = [
@@ -792,6 +733,7 @@
         { id: 'health', name: 'صحة وصيدلية', colorVar: '--chart-6', icon: 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z' },
         { id: 'fun', name: 'ترفيه واشتراكات', colorVar: '--primary', icon: 'M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-2 14.5v-9l6 4.5z' },
         { id: 'transfer', name: 'تحويلات والتزامات', colorVar: '--warning', icon: 'm17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3' },
+        { id: 'income', name: 'إيداع / راتب / دخل', colorVar: '--success', icon: 'M12 2v20M17 7l-5-5-5 5M5 17h14' },
         { id: 'other', name: 'أخرى', colorVar: '--muted-foreground', icon: 'M12 2v20M2 12h20' }
       ];
 
@@ -817,42 +759,15 @@
       ];
 
       const MERCHANT_CATEGORY_RULES = {
-        food: [
-          'هنقرستيشن','hungerstation','جاهز','jahez','تويو','toyou','كيتا','keeta','نينجا','ninja','مرسول','mrsool','ذا شفز','thechefz','the chefz',
-          'ستاربكس','starbucks','دانكن','dunkin','بارن','barn','هاف مليون','half million','halfmillion','كيان','kayan','عنوان القهوة','address cafe',
-          'تيم هورتنز','tim hortons','كوستا','costa','كاريبو','caribou','جافا','دوز','محمصة','كافيه','مقهى','قهوة','cafe','coffee','roast',
-          'البيك','albaik','al baik','ماكدونالدز','mcdonald','كنتاكي','kfc','هرفي','herfy','كودو','kudu','شاورمر','shawarmer','برجر','burger',
-          'بيتزا','pizza','دومينوز','domino','سومو','الرومانسية','المائدة','مطبخ','مطعم','restaurant','grill','bakery','مخبز','حلويات','سعد الدين','دونتش','dunkin'
-        ],
-        grocery: [
-          'بنده','panda','هايبر بنده','العثيم','othaim','التميمي','tamimi','دانوب','danube','لولو','lulu','كارفور','carrefour',
-          'بن داود','bindawood','سبار','spar','السدحان','sadhan','تموينات','بقالة','سوبرماركت','هايبر','ماركت','supermarket','hypermarket','grocery','market','مخابز','خضار','فواكه','نعناع','nana'
-        ],
-        fuel: [
-          'ساسكو','sasco','الدريس','aldrees','بترومين','petromin','ارامكو','أرامكو','aramco','نفط','naft','محطة','بنزين','وقود','fuel','gas','petrol',
-          'اوبر','أوبر','uber','كريم','careem','جيني','jeeny','بولت','bolt','سابتكو','saptco','مترو','metro','قطار','سار','sar train',
-          'مواقف','parking','الخطوط السعودية','saudia','طيران ناس','flynas','اديل','أديل','flyadeal','غسيل سيارات','مغسلة','بنشري','ورشة','اطارات','إطارات','نجم','تأمين سيارة'
-        ],
-        shopping: [
-          'امازون','أمازون','amazon','نون','noon','شي ان','شي إن','shein','علي اكسبرس','علي إكسبرس','aliexpress','نمشي','namshi','ترينديول','trendyol',
-          'ايكيا','إيكيا','ikea','جرير','jarir','اكسترا','إكسترا','extra','ساكو','saco','سنتربوينت','centrepoint','زارا','zara','اتش اند ام','h&m',
-          'ماكس','max fashion','رد تاغ','redtag','نايك','nike','اديداس','أديداس','adidas','ابل','آبل','apple store','سيفورا','sephora','نايس ون','niceone','وجوه','ملابس','عطور','أحذية','مول'
-        ],
-        bills: [
-          'stc','إس تي سي','اس تي سي','الاتصالات السعودية','موبايلي','mobily','زين','zain','فيرجن','virgin','ليبارا','lebara','ياقوت','yaqoot','سلام','salam',
-          'الكهرباء','السعودية للكهرباء','sec','المياه','المياه الوطنية','nwc','سداد','sadad','ايجار','إيجار','rent','أبشر','ابشر','absher','مخالفات','مرور','تجديد','جوازات','انترنت','إنترنت','ألياف'
-        ],
-        health: [
-          'النهدي','nahdi','الدواء','aldawaa','al-dawaa','وايتس','whites','صيدلية','pharmacy','مستشفى','hospital','مستوصف','عيادة','clinic','مجمع طبي','طبي','medical','أسنان','dental','مختبر','lab','بصريات','مغربي','نظارات'
-        ],
-        fun: [
-          'نتفليكس','netflix','شاهد','shahid','يوتيوب','youtube','سبوتيفاي','spotify','اي كلاود','آي كلاود','icloud','apple.com/bill','apple bill','انغامي','anghami',
-          'بلايستيشن','playstation','psn','اكس بوكس','xbox','ستيم','steam','فوكس','vox','موفي','muvi','amc','سينما','cinema','بوليفارد','boulevard','موسم','webook',
-          'وقت اللياقة','fitness time','بودي ماستر','بيور جيم','puregym','نادي','جيم','gym','تيك توك','tiktok','سناب','snapchat','chatgpt','openai'
-        ],
-        transfer: [
-          'تابي','tabby','تمارا','tamara','قسط','تمويل','حوالة','تحويل','transfer','جمعية','صدقة','تبرع','إحسان','احسان','زكاة'
-        ]
+        income: ['راتب', 'salary', 'إيداع', 'ايداع', 'deposit', 'وارد', 'حوالة واردة', 'مكافأة', 'دخل'],
+        food: ['هنقرستيشن','hungerstation','جاهز','jahez','تويو','toyou','كيتا','keeta','ستاربكس','starbucks','دانكن','dunkin','بارن','barn','هاف مليون','البيك','albaik','ماكدونالدز','mcdonald','شاورمر','shawarmer','مطعم','restaurant','كافيه','cafe','قهوة','coffee'],
+        grocery: ['بنده','panda','العثيم','othaim','التميمي','tamimi','دانوب','danube','لولو','lulu','كارفور','carrefour','تموينات','بقالة','سوبرماركت','grocery'],
+        fuel: ['ساسكو','sasco','الدريس','aldrees','بترومين','petromin','ارامكو','أرامكو','aramco','بنزين','وقود','اوبر','uber','كريم','careem'],
+        shopping: ['امازون','أمازون','amazon','نون','noon','شي ان','shein','جرير','jarir','اكسترا','extra','ايكيا','ikea','متجر'],
+        bills: ['stc','موبايلي','mobily','زين','zain','الكهرباء','sec','المياه','سداد','sadad','أبشر','ابشر','ايجار','إيجار'],
+        health: ['النهدي','nahdi','الدواء','aldawaa','صيدلية','pharmacy','مستشفى','عيادة','clinic'],
+        fun: ['نتفليكس','netflix','شاهد','shahid','يوتيوب','youtube','سبوتيفاي','spotify','بلايستيشن','playstation','نادي','جيم','gym'],
+        transfer: ['تابي','tabby','تمارا','tamara','قسط','تمويل','إحسان','احسان','زكاة']
       };
 
       const CURRENCY_RATES_TO_SAR = {
@@ -860,114 +775,13 @@
       };
 
       const SAMPLE_SMS = {
-        rajhi: `شراء عبر نقاط البيع
-بمبلغ: 24.50 SAR
-بطاقة: **4321 (مدى)
-لدى: Half Million
-في: ${TODAY_STR} 08:45
-مصرف الراجحي
-الرصيد: 4,820.15 SAR`,
-        snb: `شراء ببطاقة مدى 7712*
-مبلغ SAR 186.75
-من Tamimi Markets
-عبر Apple Pay
-في ${fmtDateDMY(TODAY_STR)} 11:20
-البنك الأهلي SNB`,
-        alinma: `تم تنفيذ عملية شراء عبر نقاط البيع
-البطاقة: مدى - 3319
-المبلغ: 95.00 SAR
-التاجر: SASCO
-التاريخ: ${TODAY_STR} 16:10
-مصرف الإنماء`,
-        stcpay: `تم خصم مبلغ 68.00 ر.س من محفظتك في stc pay
-لدى: HungerStation
-بتاريخ: ${TODAY_STR} 13:30`,
-        batch: `شراء عبر نقاط البيع
-بمبلغ: 39.00 SAR
-بطاقة: **4321 (مدى)
-لدى: Starbucks
-في: ${TODAY_STR} 09:15
-مصرف الراجحي
-
-رمز التحقق (OTP) للدخول إلى تطبيق مصرف الراجحي هو: 739104. لا تشارك الرمز مع أي شخص.
-
-شراء انترنت
-من: بنك الرياض
-بطاقة: **5501 (Apple Pay)
-مبلغ: 249.00 ريال
-لدى: AMAZON SA
-بتاريخ: ${fmtDateDMY(TODAY_STR)} 14:22
-
-شراء بمبلغ ٤٢٫٥٠ ر.س لدى مطعم الرومانسية في ${fmtDateDMY(TODAY_STR)} الساعة ١٣:٥٠ الراجحي`
+        rajhi: `شراء عبر نقاط البيع\nبمبلغ: 24.50 SAR\nبطاقة: **4321 (مدى)\nلدى: Half Million\nفي: ${TODAY_STR} 08:45\nمصرف الراجحي`,
+        deposit: `إشعار إيداع في الحساب\nالمبلغ: 8,500.00 SAR\nالبيان: راتب شهر ديسمبر\nحساب: **1102\nفي: ${TODAY_STR} 07:00\nمصرف الراجحي`,
+        atm: `سحب نقدي من الصراف الآلي (ATM)\nالمبلغ: 500.00 SAR\nبطاقة: **4321 (مدى)\nفي: ${TODAY_STR} 17:12\nمصرف الراجحي`,
+        snb: `شراء ببطاقة مدى 7712*\nمبلغ SAR 186.75\nمن Tamimi Markets\nعبر Apple Pay\nفي ${fmtDateDMY(TODAY_STR)} 11:20\nالبنك الأهلي SNB`,
+        batch: `إيداع راتب\nالمبلغ: 9,000.00 SAR\nمصرف الراجحي\n\nشراء عبر نقاط البيع\nبمبلغ: 39.00 SAR\nلدى: Starbucks\nمصرف الراجحي\n\nسحب نقدي ATM\nالمبلغ: 300.00 SAR\nفي: ${TODAY_STR} 18:00\nمصرف الراجحي\n\nرمز التحقق OTP: 739104`
       };
 
-      // ============================================================
-      // 2. STATE & PERSISTENCE
-      // ============================================================
-      function defaultDemoData() {
-        const y = Number(TODAY_STR.slice(0, 4));
-        const m = Number(TODAY_STR.slice(5, 7));
-        const curDay = Number(TODAY_STR.slice(8, 10));
-        const d = (dayOffset) => {
-          const day = Math.max(1, curDay - dayOffset);
-          return `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-        };
-        const items = [
-          { amount: 24.50, merchant: 'Half Million', category: 'food', bank: 'مصرف الراجحي', method: 'Apple Pay', card: '4321', date: d(0), time: '08:42', note: '' },
-          { amount: 74.00, merchant: 'HungerStation', category: 'food', bank: 'stc pay / stc bank', method: 'محفظة إلكترونية', card: '9910', date: d(0), time: '13:18', note: 'غداء' },
-          { amount: 112.00, merchant: 'ساسكو SASCO', category: 'fuel', bank: 'مصرف الإنماء', method: 'مدى', card: '3319', date: d(1), time: '18:05', note: 'بنزين 91' },
-          { amount: 286.40, merchant: 'التميمي Tamimi Markets', category: 'grocery', bank: 'البنك الأهلي SNB', method: 'مدى', card: '7712', date: d(1), time: '20:30', note: 'مقاضي الأسبوع' },
-          { amount: 45.00, merchant: 'Starbucks', category: 'food', bank: 'مصرف الراجحي', method: 'Apple Pay', card: '4321', date: d(2), time: '10:15', note: '' },
-          { amount: 199.00, merchant: 'AMAZON SA', category: 'shopping', bank: 'بنك الرياض', method: 'بطاقة ائتمانية', card: '5501', date: d(3), time: '22:10', note: '' },
-          { amount: 68.50, merchant: 'صيدلية النهدي', category: 'health', bank: 'urpay', method: 'محفظة إلكترونية', card: '1104', date: d(4), time: '17:20', note: '' },
-          { amount: 52.00, merchant: 'جاهز Jahez', category: 'food', bank: 'مصرف الراجحي', method: 'Apple Pay', card: '4321', date: d(5), time: '21:00', note: '' },
-          { amount: 345.00, merchant: 'السعودية للكهرباء', category: 'bills', bank: 'البنك الأهلي SNB', method: 'سداد', card: '', date: d(6), time: '09:00', note: 'فاتورة الكهرباء' },
-          { amount: 230.00, merchant: 'STC جوال وإنترنت', category: 'bills', bank: 'مصرف الراجحي', method: 'سداد', card: '', date: d(6), time: '09:05', note: '' },
-          { amount: 410.00, merchant: 'بنده Panda', category: 'grocery', bank: 'البنك الأهلي SNB', method: 'مدى', card: '7712', date: d(8), time: '19:40', note: 'مقاضي الشهر' },
-          { amount: 49.00, merchant: 'Netflix', category: 'fun', bank: 'بنك الرياض', method: 'بطاقة ائتمانية', card: '5501', date: d(9), time: '12:00', note: 'اشتراك شهري' },
-          { amount: 155.00, merchant: 'البيك Albaik', category: 'food', bank: 'مصرف الإنماء', method: 'مدى', card: '3319', date: d(10), time: '20:15', note: 'عشاء مع الأهل' },
-          { amount: 85.00, merchant: 'Noon', category: 'shopping', bank: 'مصرف الراجحي', method: 'بطاقة ائتمانية', card: '4321', date: d(11), time: '14:10', type: 'refund', note: 'استرداد طلب ملغي' },
-          { amount: 320.00, merchant: 'Noon', category: 'shopping', bank: 'مصرف الراجحي', method: 'بطاقة ائتمانية', card: '4321', date: d(12), time: '15:30', note: '' },
-          { amount: 500.00, merchant: 'تابي Tabby', category: 'transfer', bank: 'مصرف الراجحي', method: 'بطاقة ائتمانية', card: '4321', date: d(14), time: '11:00', note: 'قسط شهري' },
-          { amount: 128.00, merchant: 'الدريس Aldrees', category: 'fuel', bank: 'بنك البلاد', method: 'مدى', card: '8832', date: d(15), time: '16:45', note: '' },
-          { amount: 180.00, merchant: 'وقت اللياقة', category: 'fun', bank: 'البنك الأهلي SNB', method: 'Apple Pay', card: '7712', date: d(18), time: '18:30', note: '' },
-          { amount: 92.00, merchant: 'كارفور Carrefour', category: 'grocery', bank: 'السعودي الأول SAB', method: 'مدى', card: '9012', date: d(19), time: '21:10', note: '' }
-        ];
-        return {
-          isDemo: true,
-          monthlyBudget: 6000,
-          categoryBudgets: {
-            food: 1200,
-            grocery: 1500,
-            fuel: 600,
-            shopping: 900,
-            bills: 800,
-            health: 400,
-            fun: 400,
-            transfer: 600,
-            other: 300
-          },
-          customRules: {},
-          pinLock: { enabled: false, hash: '', salt: '', autoLockSec: 60 },
-          transactions: items.map((x, idx) => ({
-            id: 'demo_' + idx + '_' + Date.now(),
-            type: x.type || 'expense',
-            amount: x.amount,
-            merchant: x.merchant,
-            category: x.category,
-            bank: x.bank,
-            method: x.method,
-            card: x.card,
-            date: x.date,
-            time: x.time,
-            note: x.note,
-            source: 'demo',
-            rawHash: ''
-          }))
-        };
-      }
-
-      // ---- Storage Resilience (localStorage + IndexedDB mirror) ----
       const IDB_NAME = 'masrofi_sa_db';
       const IDB_STORE = 'kv';
       let storageStatus = { ok: true, ephemeral: false, reason: '' };
@@ -979,20 +793,13 @@
           localStorage.setItem(probe, '1');
           localOk = localStorage.getItem(probe) === '1';
           localStorage.removeItem(probe);
-        } catch {
-          localOk = false;
-        }
+        } catch { localOk = false; }
         const proto = location.protocol || '';
         const origin = window.origin || '';
         const inIframe = (() => { try { return window.self !== window.top; } catch { return true; } })();
-        const nonHttp = !/^https?:$/.test(proto);
-        const opaqueOrigin = origin === 'null' || !origin;
-
-        if (!localOk) {
-          return { ok: false, ephemeral: true, reason: 'التخزين المحلي معطل في هذا المتصفح' };
-        }
-        if (nonHttp || opaqueOrigin || inIframe) {
-          return { ok: true, ephemeral: true, reason: 'معاينة مؤقتة أو ملف محلي معزول' };
+        if (!localOk) return { ok: false, ephemeral: true, reason: 'التخزين المحلي معطل' };
+        if (!/^https?:$/.test(proto) || origin === 'null' || !origin || inIframe) {
+          return { ok: true, ephemeral: true, reason: 'معاينة مؤقتة' };
         }
         return { ok: true, ephemeral: false, reason: '' };
       }
@@ -1008,19 +815,42 @@
             };
             req.onsuccess = () => resolve(req.result);
             req.onerror = () => resolve(null);
-          } catch {
-            resolve(null);
-          }
+          } catch { resolve(null); }
         });
       }
 
-      async function idbSaveState(snapshot) {
-        const db = await openIdb();
-        if (!db) return;
-        try {
-          const tx = db.transaction(IDB_STORE, 'readwrite');
-          tx.objectStore(IDB_STORE).put(snapshot, STORAGE_KEY);
-        } catch {}
+      function normalizeState(parsed) {
+        const src = parsed && typeof parsed === 'object' ? parsed : {};
+        const pl = src.pinLock || {};
+        return {
+          updatedAt: Number(src.updatedAt) || 0,
+          isDemo: !!src.isDemo,
+          monthlyBudget: Number(src.monthlyBudget) || 6000,
+          categoryBudgets: src.categoryBudgets || {},
+          customRules: src.customRules || {},
+          pinLock: {
+            enabled: !!(pl.enabled && pl.hash),
+            hash: typeof pl.hash === 'string' ? pl.hash : '',
+            salt: typeof pl.salt === 'string' ? pl.salt : '',
+            autoLockSec: Number.isFinite(Number(pl.autoLockSec)) ? Number(pl.autoLockSec) : 60
+          },
+          transactions: Array.isArray(src.transactions) ? src.transactions : []
+        };
+      }
+
+      function idbSaveState(snapshot) {
+        return new Promise((resolve) => {
+          openIdb().then((db) => {
+            if (!db) return resolve(false);
+            try {
+              const tx = db.transaction(IDB_STORE, 'readwrite');
+              tx.objectStore(IDB_STORE).put(snapshot, STORAGE_KEY);
+              tx.oncomplete = () => resolve(true);
+              tx.onerror = () => resolve(false);
+              tx.onabort = () => resolve(false);
+            } catch { resolve(false); }
+          });
+        });
       }
 
       async function idbLoadState() {
@@ -1032,26 +862,30 @@
             const req = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
             req.onsuccess = () => resolve(req.result || null);
             req.onerror = () => resolve(null);
-          } catch {
-            resolve(null);
-          }
+          } catch { resolve(null); }
         });
       }
 
-      function normalizeState(parsed) {
-        const pl = parsed && parsed.pinLock ? parsed.pinLock : {};
+      function defaultDemoData() {
+        const y = Number(TODAY_STR.slice(0, 4));
+        const m = Number(TODAY_STR.slice(5, 7));
+        const curDay = Number(TODAY_STR.slice(8, 10));
+        const d = (offset) => `${y}-${String(m).padStart(2, '0')}-${String(Math.max(1, curDay - offset)).padStart(2, '0')}`;
+        const items = [
+          { type: 'deposit', amount: 8500, merchant: 'راتب الشهر', category: 'income', bank: 'مصرف الراجحي', method: 'حوالة بنكية', card: '', date: d(2), time: '07:00', note: 'إيداع الراتب' },
+          { type: 'expense', amount: 24.50, merchant: 'Half Million', category: 'food', bank: 'مصرف الراجحي', method: 'Apple Pay', card: '4321', date: d(0), time: '08:42', note: '' },
+          { type: 'expense', amount: 286.40, merchant: 'التميمي Tamimi Markets', category: 'grocery', bank: 'البنك الأهلي SNB', method: 'مدى', card: '7712', date: d(1), time: '20:30', note: '' },
+          { type: 'expense', amount: 112.00, merchant: 'ساسكو SASCO', category: 'fuel', bank: 'مصرف الإنماء', method: 'مدى', card: '3319', date: d(1), time: '18:05', note: '' },
+          { type: 'refund', amount: 85.00, merchant: 'Noon', category: 'shopping', bank: 'مصرف الراجحي', method: 'بطاقة ائتمانية', card: '4321', date: d(3), time: '14:10', note: 'استرداد طلب ملغي' }
+        ];
         return {
-          isDemo: !!parsed.isDemo,
-          monthlyBudget: Number(parsed.monthlyBudget) || 6000,
-          categoryBudgets: parsed.categoryBudgets || {},
-          customRules: parsed.customRules || {},
-          pinLock: {
-            enabled: !!(pl.enabled && pl.hash),
-            hash: typeof pl.hash === 'string' ? pl.hash : '',
-            salt: typeof pl.salt === 'string' ? pl.salt : '',
-            autoLockSec: Number.isFinite(Number(pl.autoLockSec)) ? Number(pl.autoLockSec) : 60
-          },
-          transactions: Array.isArray(parsed.transactions) ? parsed.transactions : []
+          updatedAt: Date.now(),
+          isDemo: true,
+          monthlyBudget: 6000,
+          categoryBudgets: { food: 1200, grocery: 1500, fuel: 600, shopping: 900, bills: 800, health: 400, fun: 400, transfer: 600, income: 0, other: 300 },
+          customRules: {},
+          pinLock: { enabled: false, hash: '', salt: '', autoLockSec: 60 },
+          transactions: items.map((x, i) => ({ id: 'demo_' + i + '_' + Date.now(), ...x, source: 'demo', rawHash: '' }))
         };
       }
 
@@ -1061,158 +895,97 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return defaultDemoData();
           return normalizeState(JSON.parse(raw));
-        } catch {
-          return defaultDemoData();
-        }
+        } catch { return defaultDemoData(); }
       }
 
       let state = loadState();
       let currentTab = 'dashboard';
-      let selectedMonth = TODAY_STR.slice(0, 7); // YYYY-MM
-      let txFilters = { search: '', scope: 'month', bank: 'all', category: 'all' };
+      let selectedMonth = TODAY_STR.slice(0, 7);
+      let txFilters = { search: '', scope: 'month', type: 'all', bank: 'all', category: 'all' };
       let parsedQueue = [];
 
       function saveState() {
+        state.updatedAt = Date.now();
         let savedLocal = false;
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          savedLocal = true;
-        } catch {}
-        idbSaveState(state);
-        if (!savedLocal) {
-          storageStatus = { ok: false, ephemeral: true, reason: 'تعذر الحفظ المحلي' };
-          updateStorageBanner();
-          showToast('تعذر الحفظ هنا — احفظ نسخة احتياطية JSON');
-        }
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); savedLocal = true; } catch {}
+        idbSaveState(state).then((savedIdb) => {
+          if (!savedLocal && !savedIdb) {
+            storageStatus = { ok: false, ephemeral: true, reason: 'تعذر الحفظ المحلي' };
+            updateStorageBanner();
+            showToast('تعذر الحفظ هنا — احفظ نسخة احتياطية JSON');
+          }
+        });
       }
 
       function updateStorageBanner() {
         const banner = $('storageWarningBanner');
         if (!banner) return;
-        if (!storageStatus.ephemeral) {
-          banner.classList.add('hidden');
-          return;
-        }
-        banner.classList.remove('hidden');
-        if (!storageStatus.ok) {
-          $('storageWarningTitle').textContent = 'تنبيه مهم: هذا المتصفح يمنع حفظ البيانات تلقائياً';
-          $('storageWarningBody').innerHTML = 'لن تُحفظ عملياتك عند إغلاق الصفحة. افتح التطبيق من رابط <strong>HTTPS</strong> في <strong>Safari</strong> وأضفه للشاشة الرئيسية، أو احفظ نسخة احتياطية JSON بعد كل تعديل.';
-        }
+        banner.classList.toggle('hidden', !storageStatus.ephemeral);
       }
 
       async function hydrateFromIdbIfNeeded() {
-        try {
-          if (localStorage.getItem(STORAGE_KEY)) return;
-        } catch {}
-        const fromIdb = await idbLoadState();
-        if (fromIdb && Array.isArray(fromIdb.transactions)) {
-          state = normalizeState(fromIdb);
+        let localState = null;
+        try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) localState = normalizeState(JSON.parse(raw)); } catch {}
+        const fromIdbRaw = await idbLoadState();
+        if (!fromIdbRaw || !Array.isArray(fromIdbRaw.transactions)) return;
+        const idbState = normalizeState(fromIdbRaw);
+        if (!localState || (idbState.updatedAt || 0) > (localState.updatedAt || 0)) {
+          state = idbState;
           try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
           renderAll();
-          showToast('تمت استعادة بياناتك المحفوظة تلقائياً');
+          updatePinUi();
         }
       }
 
-      if (!storageStatus.ephemeral && navigator.storage && navigator.storage.persist) {
-        navigator.storage.persist().catch(() => {});
-      }
-
-      // ============================================================
-      // 3. HELPERS
-      // ============================================================
       function $(id) { return document.getElementById(id); }
-
       function escapeHtml(str) {
-        return String(str ?? '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#039;');
+        return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
       }
-
       function toWesternDigits(str) {
-        return String(str ?? '')
-          .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
-          .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
-          .replace(/٫/g, '.')
-          .replace(/٬/g, ',');
+        return String(str ?? '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵٦٧٨٩'.indexOf(d)).replace(/٫/g,'.').replace(/٬/g,',');
       }
-
       function fmtMoney(num) {
         const n = Number(num) || 0;
         return n.toLocaleString('en-US', { minimumFractionDigits: n % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 });
       }
-
-      function fmtDateDMY(iso) {
-        const [y, m, d] = iso.split('-');
-        return `${d}/${m}/${y}`;
-      }
-
-      function formatMonthLabel(ym) {
-        const [y, m] = ym.split('-').map(Number);
-        return `${MONTHS_AR[m - 1]} ${y}`;
-      }
-
-      function getCategory(id) {
-        return CATEGORIES.find(c => c.id === id) || CATEGORIES[CATEGORIES.length - 1];
-      }
-
+      function fmtDateDMY(iso) { const [y,m,d] = iso.split('-'); return `${d}/${m}/${y}`; }
+      function formatMonthLabel(ym) { const [y,m] = ym.split('-').map(Number); return `${MONTHS_AR[m-1]} ${y}`; }
+      function getCategory(id) { return CATEGORIES.find(c => c.id === id) || CATEGORIES[CATEGORIES.length - 1]; }
       function simpleHash(str) {
         let h = 2166136261;
-        const s = str.replace(/\s+/g, ' ').trim().toLowerCase();
-        for (let i = 0; i < s.length; i++) {
-          h ^= s.charCodeAt(i);
-          h = Math.imul(h, 16777619);
-        }
+        const s = str.replace(/\s+/g,' ').trim().toLowerCase();
+        for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
         return (h >>> 0).toString(36);
       }
 
-      function signedAmount(tx) {
-        return tx.type === 'refund' ? -Math.abs(Number(tx.amount) || 0) : Math.abs(Number(tx.amount) || 0);
+      function expenseImpact(tx) {
+        const amt = Math.abs(Number(tx.amount) || 0);
+        if (tx.type === 'deposit') return 0;
+        if (tx.type === 'refund') return -amt;
+        return amt;
       }
 
-      function daysInMonth(ym) {
-        const [y, m] = ym.split('-').map(Number);
-        return new Date(y, m, 0).getDate();
-      }
-
+      function daysInMonth(ym) { const [y,m] = ym.split('-').map(Number); return new Date(y, m, 0).getDate(); }
       function showToast(msg) {
-        const el = $('toast');
-        el.textContent = msg;
-        el.classList.remove('hidden');
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+        const el = $('toast'); el.textContent = msg; el.classList.remove('hidden');
+        clearTimeout(showToast._t); showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
       }
-
       let confirmCallback = null;
       function openConfirm(title, message, onOk) {
-        $('confirmTitle').textContent = title;
-        $('confirmMessage').textContent = message;
-        confirmCallback = onOk;
-        $('confirmModal').classList.remove('hidden');
+        $('confirmTitle').textContent = title; $('confirmMessage').textContent = message;
+        confirmCallback = onOk; $('confirmModal').classList.remove('hidden');
       }
-
       function catIconSvg(catId, size = 'w-4 h-4') {
         const c = getCategory(catId);
         return `<svg class="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${c.icon}"/></svg>`;
       }
 
-      // ============================================================
-      // 4. SAUDI BANK SMS SMART PARSER
-      // ============================================================
-      function categorizeMerchant(merchant, rawText = '') {
+      function categorizeMerchant(merchant, rawText = '', txType = 'expense') {
+        if (txType === 'deposit') return 'income';
         const hay = `${merchant} ${rawText}`.toLowerCase();
-        // Custom user rules take highest priority
         for (const [kw, catId] of Object.entries(state.customRules || {})) {
           if (kw && hay.includes(kw.toLowerCase())) return catId;
         }
-        // Check merchant first for precision
-        const mLow = (merchant || '').toLowerCase();
-        for (const [catId, words] of Object.entries(MERCHANT_CATEGORY_RULES)) {
-          if (words.some(w => mLow.includes(w.toLowerCase()))) return catId;
-        }
-        // Fallback to raw text
         for (const [catId, words] of Object.entries(MERCHANT_CATEGORY_RULES)) {
           if (words.some(w => hay.includes(w.toLowerCase()))) return catId;
         }
@@ -1227,101 +1000,67 @@
         return 'غير محدد';
       }
 
-      function isBankNameOnly(str) {
-        const low = str.trim().toLowerCase();
-        if (!low) return true;
-        return BANKS.some(b => b.name !== 'غير محدد' && b.patterns.some(p => low === p.toLowerCase() || (low.length <= 22 && low.includes(p.toLowerCase()) && /^(بنك|مصرف|bank)/i.test(low))));
-      }
-
-      function detectMethod(text) {
+      function detectMethod(text, txType) {
         const low = text.toLowerCase();
+        if (/atm|صراف/.test(low)) return 'صراف ATM';
         if (/apple\s*pay|آبل\s*باي|ابل\s*باي/.test(low)) return 'Apple Pay';
-        if (/سداد|sadad|فاتورة/.test(low)) return 'سداد';
+        if (/سداد|sadad/.test(low)) return 'سداد';
         if (/مدى|mada/.test(low)) return 'مدى';
-        if (/stc\s*pay|urpay|barq|tiqmo|محفظتك|محفظة/.test(low)) return 'محفظة إلكترونية';
-        if (/فيزا|visa|ماستركارد|mastercard|ائتمانية|credit/.test(low)) return 'بطاقة ائتمانية';
-        if (/حوالة|تحويل|transfer/.test(low)) return 'حوالة بنكية';
+        if (/stc\s*pay|urpay|barq|tiqmo|محفظتك/.test(low)) return 'محفظة إلكترونية';
+        if (txType === 'deposit' || /حوالة|تحويل|transfer/.test(low)) return 'حوالة بنكية';
         return 'مدى';
       }
 
       function splitSmsBatch(raw) {
         const cleaned = raw.trim();
         if (!cleaned) return [];
-        const bySep = cleaned.split(/\n\s*(?:---+|===+)\s*\n|\n{2,}/g).map(s => s.trim()).filter(Boolean);
-        return bySep;
+        return cleaned.split(/\n\s*(?:---+|===+)\s*\n|\n{2,}/g).map(s => s.trim()).filter(Boolean);
       }
 
       function parseDateAndTime(text) {
         let date = TODAY_STR;
         let time = new Date().toTimeString().slice(0, 5);
-
-        // YYYY-MM-DD or YYYY/MM/DD
         let m = text.match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
-        if (m) {
-          const y = m[1], mo = m[2].padStart(2, '0'), d = m[3].padStart(2, '0');
-          if (Number(mo) >= 1 && Number(mo) <= 12 && Number(d) >= 1 && Number(d) <= 31) {
-            date = `${y}-${mo}-${d}`;
-          }
-        } else {
-          // DD/MM/YYYY or DD-MM-YY
+        if (m) date = `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+        else {
           m = text.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
           if (m) {
-            let d = m[1].padStart(2, '0'), mo = m[2].padStart(2, '0'), y = m[3];
-            if (y.length === 2) y = '20' + y;
-            if (Number(mo) >= 1 && Number(mo) <= 12 && Number(d) >= 1 && Number(d) <= 31) {
-              date = `${y}-${mo}-${d}`;
-            }
+            let y = m[3]; if (y.length === 2) y = '20' + y;
+            date = `${y}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
           }
         }
-
-        // HH:MM
         const tm = text.match(/(\d{1,2}):(\d{2})(?:\s*(AM|PM|ص|م))?/i);
         if (tm) {
-          let hh = Number(tm[1]);
-          const mm = tm[2];
-          const mer = (tm[3] || '').toUpperCase();
+          let hh = Number(tm[1]); const mer = (tm[3] || '').toUpperCase();
           if ((mer === 'PM' || mer === 'م') && hh < 12) hh += 12;
           if ((mer === 'AM' || mer === 'ص') && hh === 12) hh = 0;
-          if (hh >= 0 && hh <= 23) time = `${String(hh).padStart(2, '0')}:${mm}`;
+          if (hh >= 0 && hh <= 23) time = `${String(hh).padStart(2,'0')}:${tm[2]}`;
         }
         return { date, time };
       }
 
       function parseAmountAndCurrency(text) {
-        // Strip balance lines so we never pick up account balance
         const noBalance = text
-          .replace(/(?:الرصيد|رصيد|المتاح|الحد المتاح|balance|available|avail)[^\n]{0,40}/gi, ' ')
-          .replace(/(?:بطاقة|البطاقة|حساب|رقم|card|acct|account)\s*[:\-]?\s*\*+\s*\d+/gi, ' ')
+          .replace(/(?:الرصيد|رصيد|المتاح|balance|available)[^\n]{0,40}/gi, ' ')
           .replace(/\d{2}[\/\-]\d{2}[\/\-]\d{2,4}/g, ' ')
           .replace(/\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}/g, ' ')
           .replace(/\d{1,2}:\d{2}/g, ' ');
-
         const currPattern = '(SAR|ر\\.س|رس|ريال\\s*سعودي|ريال|USD|EUR|GBP|AED|QAR|KWD|BHD|OMR|JOD|EGP|TRY|\\$|€|£)';
-
-        // Priority 1: explicit labeled amount (مبلغ / بمبلغ / Amount)
-        const labeledPatterns = [
-          new RegExp(`(?:المبلغ|بمبلغ|مبلغ|شراء|خصم|amount|amt|total)\\s*[:\\-]?\\s*${currPattern}?\\s*([0-9][0-9,]*(?:\\.[0-9]{1,2})?)\\s*${currPattern}?`, 'i'),
+        const patterns = [
+          new RegExp(`(?:المبلغ|بمبلغ|مبلغ|شراء|خصم|إيداع|ايداع|سحب|amount|total)\\s*[:\\-]?\\s*${currPattern}?\\s*([0-9][0-9,]*(?:\\.[0-9]{1,2})?)\\s*${currPattern}?`, 'i'),
           new RegExp(`${currPattern}\\s*([0-9][0-9,]*(?:\\.[0-9]{1,2})?)`, 'i'),
           new RegExp(`([0-9][0-9,]*(?:\\.[0-9]{1,2})?)\\s*${currPattern}`, 'i')
         ];
-
-        for (const re of labeledPatterns) {
+        for (const re of patterns) {
           const m = noBalance.match(re);
           if (m) {
-            let numStr, currRaw;
-            if (re === labeledPatterns[0]) {
-              currRaw = m[1] || m[3] || 'SAR';
-              numStr = m[2];
-            } else if (re === labeledPatterns[1]) {
-              currRaw = m[1];
-              numStr = m[2];
-            } else {
-              numStr = m[1];
-              currRaw = m[2];
-            }
+            const numStr = re === patterns[0] ? m[2] : m[2];
+            const currRaw = re === patterns[0] ? (m[1] || m[3] || 'SAR') : m[1];
             const amount = parseFloat(String(numStr).replace(/,/g, ''));
-            if (amount > 0 && amount < 500000) {
-              const currency = normalizeCurrency(currRaw);
+            if (amount > 0 && amount < 10000000) {
+              const s = String(currRaw || 'SAR').trim().toUpperCase();
+              const currency = ['SAR','ر.س','رس','ريال','ريال سعودي'].includes(s) || String(currRaw).includes('ريال') ? 'SAR'
+                : s === '$' ? 'USD' : s === '€' ? 'EUR' : s === '£' ? 'GBP' : (CURRENCY_RATES_TO_SAR[s] ? s : 'SAR');
               return { amount, currency };
             }
           }
@@ -1329,132 +1068,81 @@
         return null;
       }
 
-      function normalizeCurrency(raw) {
-        const s = String(raw || 'SAR').trim().toUpperCase();
-        if (['SAR', 'ر.س', 'رس', 'ريال', 'ريال سعودي'].includes(s) || raw.includes('ريال')) return 'SAR';
-        if (s === '$') return 'USD';
-        if (s === '€') return 'EUR';
-        if (s === '£') return 'GBP';
-        return CURRENCY_RATES_TO_SAR[s] ? s : 'SAR';
-      }
-
-      function parseCardLast4(text) {
-        const m = text.match(/(?:\*{1,4}|x{2,4})(\d{3,4})|(\d{4})\*|(?:بطاقة|البطاقة|card)[^\d]{0,16}(\d{4})/i);
-        return m ? (m[1] || m[2] || m[3] || '') : '';
-      }
-
-      function parseMerchant(text) {
-        const patterns = [
-          /(?:لدى|التاجر|الجهة|متجر|merchant|at|to)\s*[:\-]?\s*([^\n\r]+?)(?=\s+(?:في|بتاريخ|تاريخ|مبلغ|بمبلغ|المبلغ|بطاقة|البطاقة|عبر|الرصيد|رصيد|date|on|card|bal|via|ref|auth|$)|[\n\r]|$)/i,
-          /(?:من)\s*[:\-]?\s*([^\n\r]+?)(?=\s+(?:في|بتاريخ|تاريخ|مبلغ|بمبلغ|المبلغ|بطاقة|البطاقة|عبر|الرصيد|رصيد|date|on|card|bal|via|ref|auth|$)|[\n\r]|$)/i
-        ];
-
-        for (const re of patterns) {
-          const matches = text.matchAll(new RegExp(re.source, 'gi'));
-          for (const m of matches) {
-            let cand = (m[1] || '').trim();
-            cand = cand.replace(/^[:\-\s]+|[:\-\s.,]+$/g, '');
-            cand = cand.replace(/(?:بطاقة|ببطاقة|محفظتك|حسابك|مدى|apple\s*pay).*$/i, '').trim();
-            if (!cand || cand.length < 2) continue;
-            if (/^\d+$/.test(cand)) continue;
-            if (isBankNameOnly(cand)) continue;
-            return cand.slice(0, 60);
-          }
-        }
+      function parseMerchant(text, txType) {
+        const m = text.match(/(?:لدى|التاجر|الجهة|متجر|البيان|merchant|at|to|from)\s*[:\-]?\s*([^\n\r]+)/i);
+        if (m && m[1].trim().length >= 2) return m[1].trim().slice(0, 60);
+        if (txType === 'deposit') return /راتب|salary/i.test(text) ? 'إيداع راتب' : 'إيداع بنكي';
+        if (/atm|صراف/i.test(text)) return 'سحب صراف آلي';
         return 'متجر غير محدد';
       }
 
       function parseSingleSms(raw) {
         const text = toWesternDigits(raw).trim();
-        const low = text.toLowerCase();
-
-        // 1. Security Filter: Skip OTP / Verification codes
-        if (/(?:رمز\s*(?:التحقق|التفعيل|السري|المرور|مؤقت)|كود\s*(?:التحقق|التفعيل)|one[\s\-]*time|verification\s*code|\botp\b|do\s*not\s*share|لا\s*تشارك)/i.test(text)) {
-          return { status: 'ignored', reason: 'رسالة تحقق (OTP) — تم تجاهلها تلقائياً لحماية خصوصيتك', raw };
+        if (/(?:رمز\s*(?:التحقق|التفعيل|السري)|otp|verification\s*code|لا\s*تشارك)/i.test(text)) {
+          return { status: 'ignored', reason: 'رسالة تحقق (OTP) — تم تجاهلها تلقائياً', raw };
         }
-
-        // 2. Skip pure login / marketing messages without transaction cues
-        const hasTxCue = /(?:شراء|خصم|مدى|سداد|دفع|دفعت|استرداد|عكس\s*عملية|إلغاء\s*عملية|الغاء\s*عملية|purchase|pos|online|payment|paid|refund|reversal|debit|charge|spent|تحويل|حوالة)/i.test(text);
         const amtInfo = parseAmountAndCurrency(text);
-        if (!amtInfo) {
-          return { status: 'ignored', reason: 'لم يتم العثور على مبلغ عملية واضح داخل الرسالة', raw };
-        }
-        if (!hasTxCue && /تسجيل\s*دخول|عرض\s*خاص|خصم\s*يصل|احصل\s*على|login|sign\s*in/i.test(text)) {
-          return { status: 'ignored', reason: 'تبدو رسالة إعلانية أو تنبيه دخول وليست عملية شراء', raw };
-        }
+        if (!amtInfo) return { status: 'ignored', reason: 'لم يتم العثور على مبلغ واضح داخل الرسالة', raw };
 
-        const isRefund = /(?:استرداد|عكس\s*عملية|إلغاء\s*عملية|الغاء\s*عملية|refund|reversal|cashback)/i.test(text);
+        const isRefund = /(?:استرداد|عكس\s*عملية|إلغاء\s*عملية|refund|reversal|cashback)/i.test(text);
+        const isDeposit = !isRefund && /(?:إيداع|ايداع|راتب|وارد|حوالة\s*واردة|إضافة\s*رصيد|deposit|salary|credited)/i.test(text);
+        const txType = isRefund ? 'refund' : isDeposit ? 'deposit' : 'expense';
+
         const { date, time } = parseDateAndTime(text);
         const bank = detectBank(text);
-        const method = detectMethod(text);
-        const card = parseCardLast4(text);
-        const merchant = parseMerchant(text);
-        const category = categorizeMerchant(merchant, text);
+        const method = detectMethod(text, txType);
+        const cardMatch = text.match(/(?:\*{1,4}|x{2,4})(\d{3,4})|(\d{4})\*/i);
+        const card = cardMatch ? (cardMatch[1] || cardMatch[2] || '') : '';
+        const merchant = parseMerchant(text, txType);
+        const category = categorizeMerchant(merchant, text, txType);
 
         const rate = CURRENCY_RATES_TO_SAR[amtInfo.currency] || 1;
         const amountSar = Math.round(amtInfo.amount * rate * 100) / 100;
-        const note = amtInfo.currency !== 'SAR'
-          ? `المبلغ الأصلي: ${amtInfo.amount} ${amtInfo.currency} (تحويل تقريبي ${rate})`
-          : '';
-
         const rawHash = simpleHash(text);
         const isDuplicate = state.transactions.some(t =>
           (t.rawHash && t.rawHash === rawHash) ||
-          (t.date === date && Math.abs(t.amount - amountSar) < 0.01 && t.merchant.toLowerCase() === merchant.toLowerCase() && (t.time === time || !time))
+          (t.date === date && Math.abs(t.amount - amountSar) < 0.01 && t.merchant.toLowerCase() === merchant.toLowerCase() && t.type === txType)
         );
 
         return {
-          status: 'ok',
-          selected: !isDuplicate,
-          isDuplicate,
-          type: isRefund ? 'refund' : 'expense',
-          amount: amountSar,
-          originalAmount: amtInfo.amount,
-          currency: amtInfo.currency,
-          merchant,
-          category,
-          bank,
-          method,
-          card,
-          date,
-          time,
-          note,
-          rawHash,
-          raw
+          status: 'ok', selected: !isDuplicate, isDuplicate, type: txType,
+          amount: amountSar, merchant, category, bank, method, card, date, time,
+          note: amtInfo.currency !== 'SAR' ? `الأصلي: ${amtInfo.amount} ${amtInfo.currency}` : '',
+          rawHash, raw
         };
       }
 
-      // ============================================================
-      // 5. FILTERING & COMPUTATIONS
-      // ============================================================
       function getMonthTransactions(ym = selectedMonth) {
-        return state.transactions
-          .filter(t => (t.date || '').startsWith(ym))
+        return state.transactions.filter(t => (t.date || '').startsWith(ym))
           .sort((a, b) => (b.date + ' ' + (b.time || '')).localeCompare(a.date + ' ' + (a.time || '')));
       }
 
       function computeSummary(ym = selectedMonth) {
         const monthTxs = getMonthTransactions(ym);
         const todayTxs = state.transactions.filter(t => t.date === TODAY_STR);
-        const monthSpend = monthTxs.reduce((s, t) => s + signedAmount(t), 0);
-        const monthRefunds = monthTxs.filter(t => t.type === 'refund').reduce((s, t) => s + Number(t.amount || 0), 0);
-        const todaySpend = todayTxs.reduce((s, t) => s + signedAmount(t), 0);
+
+        const monthSpend = monthTxs.reduce((s, t) => s + expenseImpact(t), 0);
+        const monthDeposits = monthTxs.filter(t => t.type === 'deposit').reduce((s, t) => s + Math.abs(Number(t.amount) || 0), 0);
+        const monthRefunds = monthTxs.filter(t => t.type === 'refund').reduce((s, t) => s + Math.abs(Number(t.amount) || 0), 0);
+        const todaySpend = todayTxs.reduce((s, t) => s + expenseImpact(t), 0);
 
         const totalDays = daysInMonth(ym);
-        const isCurrentMonth = ym === TODAY_STR.slice(0, 7);
-        const elapsedDays = isCurrentMonth ? Math.max(1, Number(TODAY_STR.slice(8, 10))) : totalDays;
+        const elapsedDays = ym === TODAY_STR.slice(0, 7) ? Math.max(1, Number(TODAY_STR.slice(8, 10))) : totalDays;
         const dailyAvg = monthSpend / elapsedDays;
         const projected = dailyAvg * totalDays;
-        const budget = Number(state.monthlyBudget) || 6000;
-        const remaining = budget - monthSpend;
-        const pct = Math.max(0, (monthSpend / budget) * 100);
-        const dailyTarget = budget / totalDays;
+
+        const baseBudget = Number(state.monthlyBudget) || 6000;
+        const effectiveBudget = baseBudget + monthDeposits;
+        const remaining = effectiveBudget - monthSpend;
+        const pct = Math.max(0, (monthSpend / Math.max(1, effectiveBudget)) * 100);
+        const dailyTarget = effectiveBudget / totalDays;
 
         const byCat = {};
         const byBank = {};
         const byDay = Array(totalDays).fill(0);
         monthTxs.forEach(t => {
-          const val = signedAmount(t);
+          if (t.type === 'deposit') return;
+          const val = expenseImpact(t);
           byCat[t.category] = (byCat[t.category] || 0) + val;
           byBank[t.bank || 'غير محدد'] = (byBank[t.bank || 'غير محدد'] || 0) + val;
           const dayNum = Number((t.date || '').slice(8, 10));
@@ -1462,22 +1150,17 @@
         });
 
         return {
-          monthTxs, todayTxs, monthSpend, monthRefunds, todaySpend,
-          totalDays, elapsedDays, dailyAvg, projected, budget, remaining, pct, dailyTarget,
-          byCat, byBank, byDay
+          monthTxs, todayTxs, monthSpend, monthDeposits, monthRefunds, todaySpend,
+          totalDays, elapsedDays, dailyAvg, projected, baseBudget, effectiveBudget,
+          remaining, pct, dailyTarget, byCat, byBank, byDay
         };
       }
 
-      // ============================================================
-      // 6. RENDERERS
-      // ============================================================
       function updateNavStyles() {
         document.querySelectorAll('.nav-tab').forEach(btn => {
           const active = btn.dataset.tab === currentTab;
           btn.className = `nav-tab px-3.5 py-2.5 text-xs font-semibold border-b-2 transition whitespace-nowrap flex items-center gap-1.5 ${
-            active
-              ? 'border-[var(--primary)] text-[var(--primary)]'
-              : 'border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+            active ? 'border-[var(--primary)] text-[var(--primary)]' : 'border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
           }`;
         });
         document.querySelectorAll('.m-nav-tab').forEach(btn => {
@@ -1486,25 +1169,20 @@
             active ? 'text-[var(--primary)]' : 'text-[var(--muted-foreground)]'
           }`;
         });
-        document.querySelectorAll('.tab-panel').forEach(p => {
-          p.classList.toggle('hidden', p.id !== `tab-${currentTab}`);
-        });
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${currentTab}`));
       }
 
       function renderDashboard() {
         const s = computeSummary(selectedMonth);
         $('kpiTodayAmount').textContent = fmtMoney(s.todaySpend);
         $('kpiTodayCount').textContent = `${s.todayTxs.length} عمليات`;
-        const todayDiff = s.todaySpend - s.dailyTarget;
         $('kpiTodaySub').textContent = s.todaySpend <= s.dailyTarget
           ? `ضمن الحد اليومي (${fmtMoney(s.dailyTarget)} ر.س)`
-          : `أعلى من الهدف بـ ${fmtMoney(todayDiff)} ر.س`;
+          : `أعلى من الهدف بـ ${fmtMoney(s.todaySpend - s.dailyTarget)} ر.س`;
 
         $('kpiMonthAmount').textContent = fmtMoney(s.monthSpend);
         $('kpiMonthCount').textContent = `${s.monthTxs.length} عملية`;
-        $('kpiMonthRefund').textContent = s.monthRefunds > 0
-          ? `بعد خصم استرداد ${fmtMoney(s.monthRefunds)} ر.س`
-          : 'لا توجد استردادات هذا الشهر';
+        $('kpiMonthDeposits').textContent = `إيداعات الشهر: +${fmtMoney(s.monthDeposits)} ر.س`;
 
         $('kpiRemainingAmount').textContent = fmtMoney(s.remaining);
         $('kpiRemainingAmount').style.color = s.remaining < 0 ? 'var(--error)' : 'var(--foreground)';
@@ -1531,12 +1209,8 @@
         days.forEach((v, i) => { if (v > peakVal) { peakVal = v; peakDay = i + 1; } });
         $('dailyPeakBadge').textContent = peakVal > 0 ? `أعلى يوم: ${peakDay} (${fmtMoney(peakVal)})` : 'أعلى يوم: —';
 
-        const W = Math.max(480, days.length * 18);
-        const H = 190;
-        const padT = 18, padB = 26, padL = 8, padR = 8;
-        const plotH = H - padT - padB;
-        const plotW = W - padL - padR;
-        const barW = Math.max(6, plotW / days.length - 5);
+        const W = Math.max(480, days.length * 18), H = 190, padT = 18, padB = 26, padL = 8, padR = 8;
+        const plotH = H - padT - padB, plotW = W - padL - padR, barW = Math.max(6, plotW / days.length - 5);
         const targetY = padT + plotH - (s.dailyTarget / maxVal) * plotH;
 
         let barsSvg = '';
@@ -1545,54 +1219,36 @@
           const x = padL + idx * (plotW / days.length) + 2;
           const h = val > 0 ? Math.max(4, (val / maxVal) * plotH) : 2;
           const y = padT + plotH - h;
-          const isToday = `${selectedMonth}-${String(dayNum).padStart(2, '0')}` === TODAY_STR;
-          const fill = val > s.dailyTarget ? 'var(--warning)' : isToday ? 'var(--primary)' : val > 0 ? 'var(--chart-1)' : 'var(--border)';
+          const fill = val > s.dailyTarget ? 'var(--warning)' : val > 0 ? 'var(--chart-1)' : 'var(--border)';
           const showLabel = dayNum === 1 || dayNum % 5 === 0 || dayNum === days.length;
-          barsSvg += `
-            <g class="day-bar" data-day="${dayNum}" data-val="${val.toFixed(2)}" style="cursor:pointer">
-              <rect x="${x}" y="${padT}" width="${barW + 4}" height="${plotH}" fill="transparent"></rect>
-              <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="3" fill="${fill}" opacity="${val > 0 ? '0.92' : '0.45'}"></rect>
-              ${showLabel ? `<text x="${x + barW / 2}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${dayNum}</text>` : ''}
-            </g>`;
+          barsSvg += `<g class="day-bar" data-day="${dayNum}" data-val="${val.toFixed(2)}" style="cursor:pointer">
+            <rect x="${x}" y="${padT}" width="${barW + 4}" height="${plotH}" fill="transparent"></rect>
+            <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="3" fill="${fill}" opacity="${val > 0 ? '0.92' : '0.45'}"></rect>
+            ${showLabel ? `<text x="${x + barW / 2}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${dayNum}</text>` : ''}
+          </g>`;
         });
 
-        cont.innerHTML = `
-          <svg dir="ltr" viewBox="0 0 ${W} ${H}" class="w-full h-auto min-w-[420px]">
-            <line x1="${padL}" y1="${targetY}" x2="${W - padR}" y2="${targetY}" stroke="var(--muted-foreground)" stroke-dasharray="4 4" stroke-width="1" opacity="0.55"/>
-            <text x="${padL + 4}" y="${Math.max(12, targetY - 5)}" font-size="12" fill="var(--muted-foreground)">الهدف اليومي</text>
-            ${barsSvg}
-          </svg>
-        `;
-
+        cont.innerHTML = `<svg dir="ltr" viewBox="0 0 ${W} ${H}" class="w-full h-auto min-w-[420px]">
+          <line x1="${padL}" y1="${targetY}" x2="${W - padR}" y2="${targetY}" stroke="var(--muted-foreground)" stroke-dasharray="4 4" stroke-width="1" opacity="0.55"/>
+          ${barsSvg}
+        </svg>`;
         cont.querySelectorAll('.day-bar').forEach(g => {
-          g.addEventListener('mouseenter', () => {
-            const d = g.dataset.day;
-            const v = Number(g.dataset.val);
-            $('dailyChartHint').textContent = `يوم ${d} ${formatMonthLabel(selectedMonth)}: ${fmtMoney(v)} ر.س`;
-          });
           g.addEventListener('click', () => {
-            const d = g.dataset.day;
-            const v = Number(g.dataset.val);
-            $('dailyChartHint').textContent = `يوم ${d} ${formatMonthLabel(selectedMonth)}: ${fmtMoney(v)} ر.س`;
+            $('dailyChartHint').textContent = `يوم ${g.dataset.day} ${formatMonthLabel(selectedMonth)}: ${fmtMoney(Number(g.dataset.val))} ر.س`;
           });
         });
       }
 
       function renderDonutChart(s) {
         const cont = $('donutChartContainer');
-        const entries = Object.entries(s.byCat)
-          .filter(([, v]) => v > 0)
-          .sort((a, b) => b[1] - a[1]);
+        const entries = Object.entries(s.byCat).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
         const total = entries.reduce((sum, [, v]) => sum + v, 0);
-
         if (!entries.length || total <= 0) {
           cont.innerHTML = `<div class="py-10 text-center text-xs text-[var(--muted-foreground)]">لا توجد مصاريف مسجلة في هذا الشهر</div>`;
           return;
         }
-
         const R = 58, stroke = 18, C = 2 * Math.PI * R;
-        let offset = 0;
-        let circles = '';
+        let offset = 0, circles = '';
         entries.forEach(([catId, val]) => {
           const cat = getCategory(catId);
           const frac = val / total;
@@ -1600,44 +1256,25 @@
           circles += `<circle cx="80" cy="80" r="${R}" fill="none" stroke="var(${cat.colorVar})" stroke-width="${stroke}" stroke-dasharray="${dash} ${C}" stroke-dashoffset="${-offset}" transform="rotate(-90 80 80)" style="cursor:pointer" data-cat="${catId}"/>`;
           offset += frac * C;
         });
-
         const legendHtml = entries.slice(0, 6).map(([catId, val]) => {
           const cat = getCategory(catId);
-          const pct = Math.round((val / total) * 100);
-          return `
-            <button type="button" data-cat-jump="${catId}" class="w-full flex items-center justify-between gap-2 text-xs py-1 px-2 rounded-lg hover:bg-[var(--secondary)] transition">
-              <span class="flex items-center gap-2 min-w-0">
-                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: var(${cat.colorVar})"></span>
-                <span class="truncate">${escapeHtml(cat.name)}</span>
-              </span>
-              <span class="flex items-center gap-2 shrink-0 tabular">
-                <span class="text-[var(--muted-foreground)]">${pct}%</span>
-                <span class="font-semibold">${fmtMoney(val)}</span>
-              </span>
-            </button>`;
+          return `<button type="button" data-cat-jump="${catId}" class="w-full flex items-center justify-between gap-2 text-xs py-1 px-2 rounded-lg hover:bg-[var(--secondary)] transition">
+            <span class="flex items-center gap-2 min-w-0"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: var(${cat.colorVar})"></span><span class="truncate">${escapeHtml(cat.name)}</span></span>
+            <span class="flex items-center gap-2 shrink-0 tabular"><span class="text-[var(--muted-foreground)]">${Math.round((val/total)*100)}%</span><span class="font-semibold">${fmtMoney(val)}</span></span>
+          </button>`;
         }).join('');
-
-        cont.innerHTML = `
-          <div class="relative w-40 h-40">
-            <svg viewBox="0 0 160 160" class="w-full h-full">
-              <circle cx="80" cy="80" r="${R}" fill="none" stroke="var(--secondary)" stroke-width="${stroke}"/>
-              ${circles}
-            </svg>
-            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-              <span class="text-xs text-[var(--muted-foreground)]">الإجمالي</span>
-              <span class="text-sm font-bold tabular">${fmtMoney(total)}</span>
-              <span class="text-xs text-[var(--muted-foreground)]">ر.س</span>
-            </div>
+        cont.innerHTML = `<div class="relative w-40 h-40">
+          <svg viewBox="0 0 160 160" class="w-full h-full"><circle cx="80" cy="80" r="${R}" fill="none" stroke="var(--secondary)" stroke-width="${stroke}"/>${circles}</svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+            <span class="text-xs text-[var(--muted-foreground)]">الإجمالي</span>
+            <span class="text-sm font-bold tabular">${fmtMoney(total)}</span>
+            <span class="text-xs text-[var(--muted-foreground)]">ر.س</span>
           </div>
-          <div class="w-full space-y-0.5">${legendHtml}</div>
-        `;
-
+        </div><div class="w-full space-y-0.5">${legendHtml}</div>`;
         cont.querySelectorAll('[data-cat], [data-cat-jump]').forEach(el => {
           el.addEventListener('click', () => {
-            const catId = el.dataset.cat || el.dataset.catJump;
-            txFilters.category = catId;
+            txFilters.category = el.dataset.cat || el.dataset.catJump;
             txFilters.scope = 'month';
-            $('txScope').value = 'month';
             switchTab('transactions');
           });
         });
@@ -1645,293 +1282,166 @@
 
       function txRowHtml(tx) {
         const cat = getCategory(tx.category);
+        const isDeposit = tx.type === 'deposit';
         const isRefund = tx.type === 'refund';
-        const amtColor = isRefund ? 'var(--success)' : 'var(--foreground)';
-        return `
-          <button type="button" data-edit-tx="${escapeHtml(tx.id)}" class="w-full text-right flex items-center justify-between gap-3 py-3 px-1 hover:bg-[var(--secondary)]/50 transition rounded-xl">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background: color-mix(in srgb, var(${cat.colorVar}) 16%, transparent); color: var(${cat.colorVar})">
-                ${catIconSvg(tx.category)}
-              </div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5 min-w-0">
-                  <span class="text-xs font-bold truncate">${escapeHtml(tx.merchant)}</span>
-                  ${isRefund ? '<span class="text-xs px-1.5 py-0.5 rounded bg-[var(--success)]/15 text-[var(--success)] shrink-0">استرداد</span>' : ''}
-                </div>
-                <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">
-                  ${escapeHtml(cat.name)} · ${escapeHtml(tx.bank || 'غير محدد')}${tx.card ? ` (*${escapeHtml(tx.card)})` : ''} · <span class="tabular">${escapeHtml(tx.date)}</span>
-                </div>
-              </div>
+        const sign = isDeposit || isRefund ? '+' : '-';
+        const color = isDeposit || isRefund ? 'var(--success)' : 'var(--foreground)';
+        const badge = isDeposit
+          ? '<span class="text-xs px-1.5 py-0.5 rounded bg-[var(--success)]/15 text-[var(--success)] shrink-0">إيداع</span>'
+          : isRefund
+            ? '<span class="text-xs px-1.5 py-0.5 rounded bg-[var(--success)]/15 text-[var(--success)] shrink-0">استرداد</span>'
+            : '';
+        return `<button type="button" data-edit-tx="${escapeHtml(tx.id)}" class="w-full text-right flex items-center justify-between gap-3 py-3 px-1 hover:bg-[var(--secondary)]/50 transition rounded-xl">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background: color-mix(in srgb, var(${cat.colorVar}) 16%, transparent); color: var(${cat.colorVar})">${catIconSvg(tx.category)}</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 min-w-0"><span class="text-xs font-bold truncate">${escapeHtml(tx.merchant)}</span>${badge}</div>
+              <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${escapeHtml(cat.name)} · ${escapeHtml(tx.bank || 'غير محدد')} · <span class="tabular">${escapeHtml(tx.date)}</span></div>
             </div>
-            <div class="text-left shrink-0">
-              <div class="text-xs font-bold tabular" style="color:${amtColor}">${isRefund ? '+' : '-'}${fmtMoney(tx.amount)} <span class="font-normal text-[var(--muted-foreground)]">ر.س</span></div>
-              <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular">${escapeHtml(tx.time || '')}</div>
-            </div>
-          </button>`;
+          </div>
+          <div class="text-left shrink-0">
+            <div class="text-xs font-bold tabular" style="color:${color}">${sign}${fmtMoney(tx.amount)} <span class="font-normal text-[var(--muted-foreground)]">ر.س</span></div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular">${escapeHtml(tx.time || '')}</div>
+          </div>
+        </button>`;
       }
 
       function renderRecentList(list) {
         const cont = $('recentTransactionsList');
-        if (!list.length) {
-          cont.innerHTML = `<div class="py-8 text-center text-xs text-[var(--muted-foreground)]">لا توجد عمليات بعد. الصق رسالة بنكية أو اضغط «إضافة يدوية».</div>`;
-          return;
-        }
+        if (!list.length) { cont.innerHTML = `<div class="py-8 text-center text-xs text-[var(--muted-foreground)]">لا توجد عمليات بعد.</div>`; return; }
         cont.innerHTML = list.map(txRowHtml).join('');
-        cont.querySelectorAll('[data-edit-tx]').forEach(btn => {
-          btn.addEventListener('click', () => openTxModal(btn.dataset.editTx));
-        });
+        cont.querySelectorAll('[data-edit-tx]').forEach(btn => btn.addEventListener('click', () => openTxModal(btn.dataset.editTx)));
       }
 
       function renderBankBreakdown(byBank, total) {
         const cont = $('bankBreakdownList');
         const entries = Object.entries(byBank).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
-        if (!entries.length) {
-          cont.innerHTML = `<div class="py-6 text-center text-xs text-[var(--muted-foreground)]">لا توجد بيانات بنوك هذا الشهر</div>`;
-          return;
-        }
+        if (!entries.length) { cont.innerHTML = `<div class="py-6 text-center text-xs text-[var(--muted-foreground)]">لا توجد بيانات بنوك هذا الشهر</div>`; return; }
         cont.innerHTML = entries.map(([bank, val], idx) => {
           const pct = Math.round((val / total) * 100);
-          const color = `var(--chart-${(idx % 6) + 1})`;
-          return `
-            <div class="space-y-1">
-              <div class="flex items-center justify-between text-xs gap-2">
-                <span class="font-medium truncate">${escapeHtml(bank)}</span>
-                <span class="tabular font-semibold shrink-0">${fmtMoney(val)} <span class="text-[var(--muted-foreground)] font-normal">(${pct}%)</span></span>
-              </div>
-              <div class="w-full h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden">
-                <div class="h-full rounded-full" style="width:${Math.min(100, pct)}%; background:${color}"></div>
-              </div>
-            </div>`;
+          return `<div class="space-y-1">
+            <div class="flex items-center justify-between text-xs gap-2"><span class="font-medium truncate">${escapeHtml(bank)}</span><span class="tabular font-semibold shrink-0">${fmtMoney(val)} (${pct}%)</span></div>
+            <div class="w-full h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden"><div class="h-full rounded-full" style="width:${Math.min(100,pct)}%; background:var(--chart-${(idx%6)+1})"></div></div>
+          </div>`;
         }).join('');
       }
 
       function renderTransactionsTab() {
-        // Populate bank dropdown
         const bankSel = $('txBankFilter');
         const banksInUse = Array.from(new Set(state.transactions.map(t => t.bank || 'غير محدد'))).sort();
         const prevBank = txFilters.bank;
         bankSel.innerHTML = `<option value="all">كل البنوك</option>` + banksInUse.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
         bankSel.value = banksInUse.includes(prevBank) ? prevBank : 'all';
 
-        // Category chips
         const chips = [{ id: 'all', name: 'الكل' }, ...CATEGORIES];
-        $('txCategoryChips').innerHTML = chips.map(c => {
-          const active = txFilters.category === c.id;
-          return `<button type="button" data-chip-cat="${c.id}" class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition ${
-            active
-              ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
-              : 'bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
-          }">${escapeHtml(c.name)}</button>`;
-        }).join('');
-        $('txCategoryChips').querySelectorAll('[data-chip-cat]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            txFilters.category = btn.dataset.chipCat;
-            renderTransactionsTab();
-          });
-        });
+        $('txCategoryChips').innerHTML = chips.map(c => `<button type="button" data-chip-cat="${c.id}" class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition ${
+          txFilters.category === c.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]'
+        }">${escapeHtml(c.name)}</button>`).join('');
+        $('txCategoryChips').querySelectorAll('[data-chip-cat]').forEach(btn => btn.addEventListener('click', () => { txFilters.category = btn.dataset.chipCat; renderTransactionsTab(); }));
 
-        // Filter transactions
         const now = new Date(TODAY_STR);
         const q = txFilters.search.trim().toLowerCase();
-        const filtered = state.transactions
-          .filter(t => {
-            if (txFilters.scope === 'month' && !(t.date || '').startsWith(selectedMonth)) return false;
-            if (txFilters.scope === 'today' && t.date !== TODAY_STR) return false;
-            if (txFilters.scope === 'week') {
-              const dt = new Date(t.date);
-              const diffDays = (now - dt) / 86400000;
-              if (diffDays < 0 || diffDays > 6) return false;
-            }
-            if (txFilters.bank !== 'all' && (t.bank || 'غير محدد') !== txFilters.bank) return false;
-            if (txFilters.category !== 'all' && t.category !== txFilters.category) return false;
-            if (q) {
-              const hay = `${t.merchant} ${t.bank} ${t.note} ${t.amount} ${getCategory(t.category).name}`.toLowerCase();
-              if (!hay.includes(q)) return false;
-            }
-            return true;
-          })
-          .sort((a, b) => (b.date + ' ' + (b.time || '')).localeCompare(a.date + ' ' + (a.time || '')));
+        const filtered = state.transactions.filter(t => {
+          if (txFilters.scope === 'month' && !(t.date || '').startsWith(selectedMonth)) return false;
+          if (txFilters.scope === 'today' && t.date !== TODAY_STR) return false;
+          if (txFilters.scope === 'week') { const diff = (now - new Date(t.date)) / 86400000; if (diff < 0 || diff > 6) return false; }
+          if (txFilters.type !== 'all' && t.type !== txFilters.type) return false;
+          if (txFilters.bank !== 'all' && (t.bank || 'غير محدد') !== txFilters.bank) return false;
+          if (txFilters.category !== 'all' && t.category !== txFilters.category) return false;
+          if (q && !`${t.merchant} ${t.bank} ${t.note} ${t.amount}`.toLowerCase().includes(q)) return false;
+          return true;
+        }).sort((a, b) => (b.date + ' ' + (b.time || '')).localeCompare(a.date + ' ' + (a.time || '')));
 
-        const netTotal = filtered.reduce((s, t) => s + signedAmount(t), 0);
+        const spendNet = filtered.reduce((s, t) => s + expenseImpact(t), 0);
+        const depSum = filtered.filter(t => t.type === 'deposit').reduce((s, t) => s + Math.abs(Number(t.amount) || 0), 0);
         $('txSummaryCount').textContent = `${filtered.length} عملية`;
-        $('txSummaryTotal').textContent = `الصافي: ${fmtMoney(netTotal)} ر.س`;
+        $('txSummaryTotal').textContent = `صافي المصروف: ${fmtMoney(spendNet)} ر.س · إيداعات: +${fmtMoney(depSum)} ر.س`;
 
         const listEl = $('fullTransactionsList');
-        if (!filtered.length) {
-          listEl.innerHTML = `<div class="p-8 text-center text-xs text-[var(--muted-foreground)]">لا توجد عمليات مطابقة للبحث أو الفلتر.</div>`;
-          return;
-        }
+        if (!filtered.length) { listEl.innerHTML = `<div class="p-8 text-center text-xs text-[var(--muted-foreground)]">لا توجد عمليات مطابقة.</div>`; return; }
         listEl.innerHTML = `<div class="px-2 py-1 divide-y divide-[var(--border)]">${filtered.map(txRowHtml).join('')}</div>`;
-        listEl.querySelectorAll('[data-edit-tx]').forEach(btn => {
-          btn.addEventListener('click', () => openTxModal(btn.dataset.editTx));
-        });
+        listEl.querySelectorAll('[data-edit-tx]').forEach(btn => btn.addEventListener('click', () => openTxModal(btn.dataset.editTx)));
       }
 
       function renderParsedResults() {
         const cont = $('parsedResultsContainer');
         const listEl = $('parsedCardsList');
-        if (!parsedQueue.length) {
-          cont.classList.add('hidden');
-          return;
-        }
+        if (!parsedQueue.length) { cont.classList.add('hidden'); return; }
         cont.classList.remove('hidden');
-
-        const okCount = parsedQueue.filter(x => x.status === 'ok').length;
-        const selCount = parsedQueue.filter(x => x.status === 'ok' && x.selected).length;
-        const ignCount = parsedQueue.filter(x => x.status === 'ignored').length;
-        $('parsedSummaryText').textContent = `تم اكتشاف ${okCount} عملية (${selCount} محددة للإضافة)${ignCount ? ` · تم تجاهل ${ignCount}` : ''}`;
-        $('addAllParsedBtn').disabled = selCount === 0;
-        $('addAllParsedBtn').classList.toggle('opacity-50', selCount === 0);
-
+        const ok = parsedQueue.filter(x => x.status === 'ok');
+        const sel = ok.filter(x => x.selected);
+        $('parsedSummaryText').textContent = `تم اكتشاف ${ok.length} عملية (${sel.length} محددة)`;
+        $('addAllParsedBtn').disabled = sel.length === 0;
         listEl.innerHTML = parsedQueue.map((item, idx) => {
           if (item.status === 'ignored') {
-            return `
-              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 text-xs flex items-start justify-between gap-3 opacity-80">
-                <div class="space-y-1 min-w-0">
-                  <div class="font-semibold text-[var(--warning)]">${escapeHtml(item.reason)}</div>
-                  <div class="text-[var(--muted-foreground)] truncate">${escapeHtml(item.raw.slice(0, 90))}</div>
-                </div>
-                <span class="px-2 py-0.5 rounded-lg bg-[var(--secondary)] text-[var(--muted-foreground)] shrink-0">تم التجاهل</span>
-              </div>`;
+            return `<div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 text-xs flex items-center justify-between gap-3 opacity-80">
+              <span class="font-semibold text-[var(--warning)]">${escapeHtml(item.reason)}</span>
+              <span class="px-2 py-0.5 rounded-lg bg-[var(--secondary)] text-[var(--muted-foreground)]">تم التجاهل</span>
+            </div>`;
           }
           const catOpts = CATEGORIES.map(c => `<option value="${c.id}" ${c.id === item.category ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
           const bankOpts = BANKS.map(b => `<option value="${escapeHtml(b.name)}" ${b.name === item.bank ? 'selected' : ''}>${escapeHtml(b.name)}</option>`).join('');
-          return `
-            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 space-y-2.5 text-xs">
-              <div class="flex items-start justify-between gap-2">
-                <label class="flex items-center gap-2 cursor-pointer font-bold">
-                  <input type="checkbox" data-pidx="${idx}" class="parsed-check accent-[var(--primary)]" ${item.selected ? 'checked' : ''} />
-                  <span>${item.type === 'refund' ? 'استرداد' : 'عملية شراء'}</span>
-                  ${item.isDuplicate ? '<span class="text-xs px-2 py-0.5 rounded-full bg-[var(--warning)]/20 text-[var(--warning)] font-medium">مكررة محتملة</span>' : ''}
-                </label>
-                <span class="tabular text-[var(--muted-foreground)]">${escapeHtml(item.date)} ${escapeHtml(item.time)}</span>
-              </div>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                <div class="space-y-1">
-                  <label class="text-[var(--muted-foreground)]">المتجر</label>
-                  <input data-pidx="${idx}" data-pfield="merchant" type="text" value="${escapeHtml(item.merchant)}"
-                    class="w-full bg-[var(--background)] border border-[var(--border)] rounded-xl px-2.5 py-1.5 focus:outline-none" />
-                </div>
-                <div class="space-y-1">
-                  <label class="text-[var(--muted-foreground)]">المبلغ (ر.س)</label>
-                  <input data-pidx="${idx}" data-pfield="amount" type="number" step="0.01" value="${item.amount}"
-                    class="w-full bg-[var(--background)] border border-[var(--border)] rounded-xl px-2.5 py-1.5 font-bold tabular focus:outline-none" />
-                </div>
-                <div class="space-y-1">
-                  <label class="text-[var(--muted-foreground)]">التصنيف</label>
-                  <select data-pidx="${idx}" data-pfield="category" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-xl px-2 py-1.5 focus:outline-none">${catOpts}</select>
-                </div>
-                <div class="space-y-1">
-                  <label class="text-[var(--muted-foreground)]">البنك / المحفظة</label>
-                  <select data-pidx="${idx}" data-pfield="bank" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-xl px-2 py-1.5 focus:outline-none">${bankOpts}</select>
-                </div>
-              </div>
-              ${item.note ? `<div class="text-[var(--muted-foreground)]">${escapeHtml(item.note)}</div>` : ''}
-            </div>`;
+          return `<div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <label class="flex items-center gap-2 cursor-pointer font-bold">
+                <input type="checkbox" data-pidx="${idx}" class="parsed-check accent-[var(--primary)]" ${item.selected ? 'checked' : ''} />
+                <span>${item.type === 'deposit' ? 'إيداع / دخل' : item.type === 'refund' ? 'استرداد' : 'مصروف / سحب'}</span>
+                ${item.isDuplicate ? '<span class="text-xs px-2 py-0.5 rounded-full bg-[var(--warning)]/20 text-[var(--warning)]">مكررة محتملة</span>' : ''}
+              </label>
+              <span class="tabular text-[var(--muted-foreground)]">${escapeHtml(item.date)} ${escapeHtml(item.time)}</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <input data-pidx="${idx}" data-pfield="merchant" type="text" value="${escapeHtml(item.merchant)}" class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-2.5 py-1.5" />
+              <input data-pidx="${idx}" data-pfield="amount" type="number" step="0.01" value="${item.amount}" class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-2.5 py-1.5 font-bold tabular" />
+              <select data-pidx="${idx}" data-pfield="category" class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-2 py-1.5">${catOpts}</select>
+              <select data-pidx="${idx}" data-pfield="bank" class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-2 py-1.5">${bankOpts}</select>
+            </div>
+          </div>`;
         }).join('');
-
-        listEl.querySelectorAll('.parsed-check').forEach(cb => {
-          cb.addEventListener('change', () => {
-            parsedQueue[Number(cb.dataset.pidx)].selected = cb.checked;
-            const selCount2 = parsedQueue.filter(x => x.status === 'ok' && x.selected).length;
-            const okCount2 = parsedQueue.filter(x => x.status === 'ok').length;
-            $('parsedSummaryText').textContent = `تم اكتشاف ${okCount2} عملية (${selCount2} محددة للإضافة)`;
-            $('addAllParsedBtn').disabled = selCount2 === 0;
-            $('addAllParsedBtn').classList.toggle('opacity-50', selCount2 === 0);
-          });
-        });
-        listEl.querySelectorAll('[data-pfield]').forEach(inp => {
-          inp.addEventListener('change', () => {
-            const idx = Number(inp.dataset.pidx);
-            const f = inp.dataset.pfield;
-            parsedQueue[idx][f] = f === 'amount' ? (parseFloat(inp.value) || 0) : inp.value;
-          });
-        });
+        listEl.querySelectorAll('.parsed-check').forEach(cb => cb.addEventListener('change', () => { parsedQueue[Number(cb.dataset.pidx)].selected = cb.checked; renderParsedResults(); }));
+        listEl.querySelectorAll('[data-pfield]').forEach(inp => inp.addEventListener('change', () => {
+          const i = Number(inp.dataset.pidx), f = inp.dataset.pfield;
+          parsedQueue[i][f] = f === 'amount' ? (parseFloat(inp.value) || 0) : inp.value;
+        }));
       }
 
       function renderBudgetTab() {
         const s = computeSummary(selectedMonth);
-        $('monthlyBudgetInput').value = state.monthlyBudget;
+        $('monthlyBudgetInput').value = s.baseBudget;
         const barColor = s.pct >= 100 ? 'var(--error)' : s.pct >= 80 ? 'var(--warning)' : 'var(--success)';
         $('totalBudgetProgressBar').style.width = `${Math.min(100, s.pct)}%`;
         $('totalBudgetProgressBar').style.background = barColor;
-
         $('budgetOverviewStats').innerHTML = `
-          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-            <div class="text-xs text-[var(--muted-foreground)]">المصروف</div>
-            <div class="text-sm font-bold tabular mt-0.5">${fmtMoney(s.monthSpend)} ر.س</div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-            <div class="text-xs text-[var(--muted-foreground)]">المتبقي</div>
-            <div class="text-sm font-bold tabular mt-0.5" style="color:${s.remaining < 0 ? 'var(--error)' : 'var(--foreground)'}">${fmtMoney(s.remaining)} ر.س</div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-            <div class="text-xs text-[var(--muted-foreground)]">نسبة الاستهلاك</div>
-            <div class="text-sm font-bold tabular mt-0.5">${Math.round(s.pct)}%</div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-            <div class="text-xs text-[var(--muted-foreground)]">المسموح يومياً</div>
-            <div class="text-sm font-bold tabular mt-0.5">${fmtMoney(s.dailyTarget)} ر.س</div>
-          </div>
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-xs text-[var(--muted-foreground)]">الميزانية الأساسية</div><div class="text-sm font-bold tabular mt-0.5">${fmtMoney(s.baseBudget)} ر.س</div></div>
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-xs text-[var(--muted-foreground)]">إيداعات الشهر</div><div class="text-sm font-bold tabular mt-0.5 text-[var(--success)]">+${fmtMoney(s.monthDeposits)} ر.س</div></div>
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-xs text-[var(--muted-foreground)]">إجمالي المتاح</div><div class="text-sm font-bold tabular mt-0.5">${fmtMoney(s.effectiveBudget)} ر.س</div></div>
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-xs text-[var(--muted-foreground)]">صافي المصروف</div><div class="text-sm font-bold tabular mt-0.5">${fmtMoney(s.monthSpend)} ر.س</div></div>
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] col-span-2 sm:col-span-1"><div class="text-xs text-[var(--muted-foreground)]">المتبقي</div><div class="text-sm font-bold tabular mt-0.5" style="color:${s.remaining<0?'var(--error)':'var(--success)'}">${fmtMoney(s.remaining)} ر.س</div></div>
         `;
-
-        $('categoryBudgetsList').innerHTML = CATEGORIES.map(cat => {
+        $('categoryBudgetsList').innerHTML = CATEGORIES.filter(c => c.id !== 'income').map(cat => {
           const spent = Math.max(0, s.byCat[cat.id] || 0);
           const limit = Number(state.categoryBudgets[cat.id] ?? 500);
           const pct = limit > 0 ? (spent / limit) * 100 : 0;
-          const color = pct >= 100 ? 'var(--error)' : pct >= 80 ? 'var(--warning)' : `var(${cat.colorVar})`;
-          return `
-            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2 text-xs">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-bold flex items-center gap-2">
-                  <span class="w-2.5 h-2.5 rounded-full" style="background: var(${cat.colorVar})"></span>
-                  ${escapeHtml(cat.name)}
-                </span>
-                <div class="flex items-center gap-1.5">
-                  <input type="number" min="0" step="50" data-cbudget="${cat.id}" value="${limit}"
-                    class="w-20 bg-[var(--card)] border border-[var(--border)] rounded-lg px-2 py-1 text-xs font-semibold tabular text-center focus:outline-none" />
-                  <span class="text-[var(--muted-foreground)]">ر.س</span>
-                </div>
-              </div>
-              <div class="w-full h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden">
-                <div class="h-full rounded-full transition-all" style="width:${Math.min(100, pct)}%; background:${color}"></div>
-              </div>
-              <div class="flex items-center justify-between text-[var(--muted-foreground)] tabular">
-                <span>صُرف: ${fmtMoney(spent)} ر.س</span>
-                <span style="color:${pct >= 100 ? 'var(--error)' : pct >= 80 ? 'var(--warning)' : 'inherit'}">${pct >= 100 ? 'تجاوزت الحد!' : pct >= 80 ? 'اقتربت من الحد' : `${Math.round(pct)}%`}</span>
-              </div>
-            </div>`;
+          return `<div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold">${escapeHtml(cat.name)}</span>
+              <input type="number" min="0" step="50" data-cbudget="${cat.id}" value="${limit}" class="w-20 bg-[var(--card)] border border-[var(--border)] rounded-lg px-2 py-1 text-xs font-semibold tabular text-center" />
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden"><div class="h-full rounded-full" style="width:${Math.min(100,pct)}%; background:var(${cat.colorVar})"></div></div>
+            <div class="flex justify-between text-[var(--muted-foreground)] tabular"><span>صُرف: ${fmtMoney(spent)} ر.س</span><span>${Math.round(pct)}%</span></div>
+          </div>`;
         }).join('');
       }
 
       function renderIphoneTab() {
         const entries = Object.entries(state.customRules || {});
-        const listEl = $('customRulesList');
-        if (!entries.length) {
-          listEl.innerHTML = `<span class="text-xs text-[var(--muted-foreground)]">لا توجد قواعد مخصصة بعد.</span>`;
-        } else {
-          listEl.innerHTML = entries.map(([kw, catId]) => `
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--secondary)] text-xs">
-              <strong>${escapeHtml(kw)}</strong>
-              <span class="text-[var(--muted-foreground)]">← ${escapeHtml(getCategory(catId).name)}</span>
-              <button type="button" data-del-rule="${escapeHtml(kw)}" class="text-[var(--muted-foreground)] hover:text-[var(--error)] font-bold px-0.5">×</button>
-            </span>`).join('');
-          listEl.querySelectorAll('[data-del-rule]').forEach(b => {
-            b.addEventListener('click', () => {
-              delete state.customRules[b.dataset.delRule];
-              saveState();
-              renderIphoneTab();
-              showToast('تم حذف القاعدة');
-            });
-          });
-        }
-      }
+        $('customRulesList').innerHTML = entries.length ? entries.map(([kw, catId]) =>
+          `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--secondary)] text-xs"><strong>${escapeHtml(kw)}</strong> → ${escapeHtml(getCategory(catId).name)} <button type="button" data-del-rule="${escapeHtml(kw)}" class="text-[var(--error)] font-bold">×</button></span>`
+        ).join('') : `<span class="text-xs text-[var(--muted-foreground)]">لا توجد قواعد مخصصة بعد.</span>`;
+              $('customRulesList').querySelectorAll('[data-del-rule]').forEach(b => b.addEventListener('click', () => { delete state.customRules[b.dataset.delRule]; saveState(); renderIphoneTab(); }));
 
       function renderSupportedBanks() {
-        $('supportedBanksChips').innerHTML = BANKS
-          .filter(b => b.name !== 'غير محدد')
-          .map(b => `<span class="px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)]">${escapeHtml(b.name)}</span>`)
-          .join('');
+        $('supportedBanksChips').innerHTML = BANKS.filter(b => b.name !== 'غير محدد').map(b => `<span class="px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)]">${escapeHtml(b.name)}</span>`).join('');
       }
 
       function renderAll() {
@@ -1945,699 +1455,199 @@
         if (currentTab === 'iphone') renderIphoneTab();
       }
 
-      function switchTab(tab) {
-        currentTab = tab;
-        renderAll();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+      function switchTab(tab) { currentTab = tab; renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
-      // ============================================================
-      // 7. MODAL & CRUD
-      // ============================================================
       function openTxModal(editId = null) {
-        const form = $('txForm');
-        form.reset();
+        $('txForm').reset();
         $('fCategory').innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
         $('fBank').innerHTML = BANKS.map(b => `<option value="${escapeHtml(b.name)}">${escapeHtml(b.name)}</option>`).join('');
-
         if (editId) {
-          const tx = state.transactions.find(t => t.id === editId);
-          if (!tx) return;
-          $('txModalTitle').textContent = 'تعديل العملية';
-          $('editTxId').value = tx.id;
-          $('fType').value = tx.type || 'expense';
-          $('fAmount').value = tx.amount;
-          $('fMerchant').value = tx.merchant;
-          $('fCategory').value = tx.category;
-          $('fBank').value = tx.bank || 'غير محدد';
-          $('fDate').value = tx.date || TODAY_STR;
-          $('fTime').value = tx.time || '';
-          $('fMethod').value = tx.method || 'مدى';
-          $('fCard').value = tx.card || '';
-          $('fNote').value = tx.note || '';
+          const tx = state.transactions.find(t => t.id === editId); if (!tx) return;
+          $('txModalTitle').textContent = 'تعديل العملية'; $('editTxId').value = tx.id;
+          $('fType').value = tx.type || 'expense'; $('fAmount').value = tx.amount; $('fMerchant').value = tx.merchant;
+          $('fCategory').value = tx.category; $('fBank').value = tx.bank || 'غير محدد'; $('fDate').value = tx.date || TODAY_STR;
+          $('fTime').value = tx.time || ''; $('fMethod').value = tx.method || 'مدى'; $('fCard').value = tx.card || ''; $('fNote').value = tx.note || '';
           $('deleteTxBtn').classList.remove('hidden');
         } else {
-          $('txModalTitle').textContent = 'إضافة عملية يدوية';
-          $('editTxId').value = '';
-          $('fType').value = 'expense';
-          $('fDate').value = TODAY_STR;
-          $('fTime').value = new Date().toTimeString().slice(0, 5);
-          $('fBank').value = 'مصرف الراجحي';
-          $('fCategory').value = 'food';
-          $('deleteTxBtn').classList.add('hidden');
+          $('txModalTitle').textContent = 'إضافة عملية يدوية'; $('editTxId').value = '';
+          $('fType').value = 'expense'; $('fDate').value = TODAY_STR; $('fTime').value = new Date().toTimeString().slice(0,5);
+          $('fBank').value = 'مصرف الراجحي'; $('fCategory').value = 'food'; $('deleteTxBtn').classList.add('hidden');
         }
         $('txModal').classList.remove('hidden');
       }
 
-      function closeTxModal() {
-        $('txModal').classList.add('hidden');
-      }
+      function closeTxModal() { $('txModal').classList.add('hidden'); }
 
-      // ============================================================
-      // 8. URL FRAGMENT SMS RECEIVER (#sms=... for iOS Shortcuts)
-      // ============================================================
-      function checkIncomingUrlSms() {
-        const hash = window.location.hash || '';
-        const match = hash.match(/sms=([^&]+)/i);
-        if (!match) return;
-        let decoded = '';
-        try { decoded = decodeURIComponent(match[1].replace(/\+/g, ' ')); } catch { return; }
-        if (!decoded.trim()) return;
-
-        // Clean hash immediately
-        try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch {}
-
-        const parsed = parseSingleSms(decoded);
-        const banner = $('urlSmsBanner');
-        if (parsed.status === 'ok') {
-          parsedQueue = [parsed];
-          currentTab = 'sms';
-          banner.classList.remove('hidden');
-          banner.innerHTML = `<div class="font-bold text-[var(--success)]">تم استقبال رسالة بنكية عبر رابط الاختصار — راجعها واضغط إضافة!</div>`;
-        } else {
-          banner.classList.remove('hidden');
-          banner.innerHTML = `<div class="font-semibold text-[var(--warning)]">${escapeHtml(parsed.reason)}</div>`;
-        }
-      }
-
-      // ============================================================
-      // 9. EXPORT CSV / JSON
-      // ============================================================
       function downloadFile(filename, content, mime) {
-        const blob = new Blob([content], { type: mime });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        const blob = new Blob([content], { type: mime }); const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       }
 
       function exportCsv() {
-        const header = ['التاريخ','الوقت','النوع','المتجر','التصنيف','المبلغ (ر.س)','البنك','الطريقة','البطاقة','ملاحظات'];
+        const header = ['التاريخ','الوقت','النوع','الجهة','التصنيف','المبلغ (ر.س)','البنك','الطريقة','البطاقة','ملاحظات'];
         const rows = state.transactions.map(t => [
-          t.date, t.time || '', t.type === 'refund' ? 'استرداد' : 'مصروف',
-          t.merchant, getCategory(t.category).name, signedAmount(t).toFixed(2),
-          t.bank || '', t.method || '', t.card || '', t.note || ''
-        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
-        // UTF-8 BOM so Excel opens Arabic cleanly
+          t.date, t.time||'', t.type==='deposit'?'إيداع':t.type==='refund'?'استرداد':'مصروف',
+          t.merchant, getCategory(t.category).name, t.amount, t.bank||'', t.method||'', t.card||'', t.note||''
+        ].map(v => `"${String(v).replace(/"/g,'""')}"`).join(','));
         downloadFile(`masrofi-${selectedMonth}.csv`, '\uFEFF' + [header.join(','), ...rows].join('\n'), 'text/csv;charset=utf-8');
-        showToast('تم تصدير ملف CSV');
+        showToast('تم تصدير CSV');
       }
 
-      // ============================================================
-      // 10. EVENT BINDING
-      // ============================================================
       function initEvents() {
-        document.querySelectorAll('.nav-tab, .m-nav-tab, [data-goto]').forEach(btn => {
-          btn.addEventListener('click', () => switchTab(btn.dataset.tab || btn.dataset.goto));
-        });
-
-        $('prevMonthBtn').addEventListener('click', () => {
-          const [y, m] = selectedMonth.split('-').map(Number);
-          const d = new Date(y, m - 2, 1);
-          selectedMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-          renderAll();
-        });
-        $('nextMonthBtn').addEventListener('click', () => {
-          const [y, m] = selectedMonth.split('-').map(Number);
-          const d = new Date(y, m, 1);
-          selectedMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-          renderAll();
-        });
-
+        document.querySelectorAll('.nav-tab, .m-nav-tab, [data-goto]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab || btn.dataset.goto)));
+        $('prevMonthBtn').addEventListener('click', () => { const [y,m]=selectedMonth.split('-').map(Number); const d=new Date(y,m-2,1); selectedMonth=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; renderAll(); });
+        $('nextMonthBtn').addEventListener('click', () => { const [y,m]=selectedMonth.split('-').map(Number); const d=new Date(y,m,1); selectedMonth=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; renderAll(); });
         $('headerAddBtn').addEventListener('click', () => openTxModal(null));
         $('quickManualBtn').addEventListener('click', () => openTxModal(null));
         $('headerSmsBtn').addEventListener('click', () => switchTab('sms'));
 
-        // Quick SMS strip
+        $('fType').addEventListener('change', e => { if (e.target.value === 'deposit') $('fCategory').value = 'income'; });
+
         $('quickParseBtn').addEventListener('click', () => {
           const txt = $('quickSmsInput').value.trim();
           if (!txt) { switchTab('sms'); return; }
-          const parsed = parseSingleSms(txt);
-          if (parsed.status === 'ignored') {
-            showToast(parsed.reason);
-            return;
-          }
-          if (parsed.isDuplicate) {
-            $('smsTextarea').value = txt;
-            parsedQueue = [parsed];
-            switchTab('sms');
-            showToast('عملية مكررة محتملة — راجعها قبل الإضافة');
-            return;
-          }
+          const p = parseSingleSms(txt);
+          if (p.status === 'ignored') { showToast(p.reason); return; }
           if (state.isDemo) state.isDemo = false;
-          state.transactions.unshift({
-            id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-            type: parsed.type,
-            amount: parsed.amount,
-            merchant: parsed.merchant,
-            category: parsed.category,
-            bank: parsed.bank,
-            method: parsed.method,
-            card: parsed.card,
-            date: parsed.date,
-            time: parsed.time,
-            note: parsed.note,
-            source: 'sms',
-            rawHash: parsed.rawHash
-          });
-          saveState();
-          selectedMonth = parsed.date.slice(0, 7);
-          $('quickSmsInput').value = '';
-          renderAll();
-          showToast(`تمت الإضافة: ${parsed.merchant} (${fmtMoney(parsed.amount)} ر.س) · ${getCategory(parsed.category).name}`);
+          state.transactions.unshift({ id: 'tx_'+Date.now(), type: p.type, amount: p.amount, merchant: p.merchant, category: p.category, bank: p.bank, method: p.method, card: p.card, date: p.date, time: p.time, note: p.note, source: 'sms', rawHash: p.rawHash });
+          saveState(); $('quickSmsInput').value = ''; renderAll();
+          showToast(p.type === 'deposit' ? `تمت إضافة إيداع للميزانية: +${fmtMoney(p.amount)} ر.س` : `تمت الإضافة: ${p.merchant} (${fmtMoney(p.amount)} ر.س)`);
         });
 
-        // Transactions filters
         $('txSearch').addEventListener('input', e => { txFilters.search = e.target.value; renderTransactionsTab(); });
         $('txScope').addEventListener('change', e => { txFilters.scope = e.target.value; renderTransactionsTab(); });
+        $('txTypeFilter').addEventListener('change', e => { txFilters.type = e.target.value; renderTransactionsTab(); });
         $('txBankFilter').addEventListener('change', e => { txFilters.bank = e.target.value; renderTransactionsTab(); });
         $('exportCsvBtn').addEventListener('click', exportCsv);
 
-        // SMS Tab
-        document.querySelectorAll('.sample-sms-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            $('smsTextarea').value = SAMPLE_SMS[btn.dataset.sample] || '';
-            parsedQueue = splitSmsBatch($('smsTextarea').value).map(parseSingleSms);
-            renderParsedResults();
-          });
-        });
-        $('clearSmsBtn').addEventListener('click', () => {
-          $('smsTextarea').value = '';
-          parsedQueue = [];
+        document.querySelectorAll('.sample-sms-btn').forEach(btn => btn.addEventListener('click', () => {
+          $('smsTextarea').value = SAMPLE_SMS[btn.dataset.sample] || '';
+          parsedQueue = splitSmsBatch($('smsTextarea').value).map(parseSingleSms);
           renderParsedResults();
-        });
+        }));
+        $('clearSmsBtn').addEventListener('click', () => { $('smsTextarea').value=''; parsedQueue=[]; renderParsedResults(); });
         $('parseSmsBtn').addEventListener('click', () => {
-          const raw = $('smsTextarea').value.trim();
-          if (!raw) { showToast('الصق رسالة بنكية أولاً'); return; }
-          parsedQueue = splitSmsBatch(raw).map(parseSingleSms);
-          renderParsedResults();
+          const raw = $('smsTextarea').value.trim(); if (!raw) { showToast('الصق رسالة بنكية أولاً'); return; }
+          parsedQueue = splitSmsBatch(raw).map(parseSingleSms); renderParsedResults();
         });
         $('addAllParsedBtn').addEventListener('click', () => {
-          const chosen = parsedQueue.filter(x => x.status === 'ok' && x.selected);
-          if (!chosen.length) return;
+          const chosen = parsedQueue.filter(x => x.status === 'ok' && x.selected); if (!chosen.length) return;
           if (state.isDemo) state.isDemo = false;
-          chosen.forEach((p, i) => {
-            state.transactions.unshift({
-              id: 'tx_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2, 5),
-              type: p.type,
-              amount: Number(p.amount) || 0,
-              merchant: p.merchant.trim() || 'متجر غير محدد',
-              category: p.category,
-              bank: p.bank,
-              method: p.method,
-              card: p.card,
-              date: p.date,
-              time: p.time,
-              note: p.note,
-              source: 'sms',
-              rawHash: p.rawHash
-            });
-          });
-          selectedMonth = chosen[0].date.slice(0, 7);
-          saveState();
-          parsedQueue = [];
-          $('smsTextarea').value = '';
-          $('urlSmsBanner').classList.add('hidden');
-          showToast(`تمت إضافة ${chosen.length} عمليات بنجاح`);
-          switchTab('dashboard');
+          chosen.forEach((p, i) => state.transactions.unshift({ id: 'tx_'+Date.now()+'_'+i, type: p.type, amount: Number(p.amount)||0, merchant: p.merchant.trim()||'متجر غير محدد', category: p.category, bank: p.bank, method: p.method, card: p.card, date: p.date, time: p.time, note: p.note, source: 'sms', rawHash: p.rawHash }));
+          saveState(); parsedQueue=[]; $('smsTextarea').value=''; showToast(`تمت إضافة ${chosen.length} عمليات`); switchTab('dashboard');
         });
 
-        // Budget Tab
-        $('saveMonthlyBudgetBtn').addEventListener('click', () => {
-          const v = parseFloat($('monthlyBudgetInput').value);
-          if (!v || v <= 0) { showToast('أدخل مبلغ ميزانية صحيح'); return; }
-          state.monthlyBudget = v;
-          saveState();
-          renderBudgetTab();
-          showToast('تم حفظ الميزانية الشهرية');
-        });
-        $('saveCategoryBudgetsBtn').addEventListener('click', () => {
-          document.querySelectorAll('[data-cbudget]').forEach(inp => {
-            state.categoryBudgets[inp.dataset.cbudget] = Math.max(0, parseFloat(inp.value) || 0);
-          });
-          saveState();
-          renderBudgetTab();
-          showToast('تم حفظ ميزانيات التصنيفات');
-        });
+        $('saveMonthlyBudgetBtn').addEventListener('click', () => { const v = parseFloat($('monthlyBudgetInput').value); if (!v||v<=0) return; state.monthlyBudget = v; saveState(); renderBudgetTab(); showToast('تم حفظ الميزانية'); });
+        $('saveCategoryBudgetsBtn').addEventListener('click', () => { document.querySelectorAll('[data-cbudget]').forEach(inp => { state.categoryBudgets[inp.dataset.cbudget] = Math.max(0, parseFloat(inp.value)||0); }); saveState(); renderBudgetTab(); showToast('تم حفظ حدود التصنيفات'); });
 
-        // iPhone & Settings Tab
         $('ruleCategorySelect').innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
-        $('addRuleBtn').addEventListener('click', () => {
-          const kw = $('ruleKeywordInput').value.trim();
-          const catId = $('ruleCategorySelect').value;
-          if (!kw) { showToast('اكتب اسم المتجر أو الكلمة المفتاحية'); return; }
-          state.customRules[kw] = catId;
-          saveState();
-          $('ruleKeywordInput').value = '';
-          renderIphoneTab();
-          showToast('تم حفظ قاعدة التصنيف');
-        });
+        $('addRuleBtn').addEventListener('click', () => { const kw = $('ruleKeywordInput').value.trim(); if (!kw) return; state.customRules[kw] = $('ruleCategorySelect').value; saveState(); $('ruleKeywordInput').value=''; renderIphoneTab(); showToast('تم حفظ القاعدة'); });
+        $('copyUrlPatternBtn').addEventListener('click', () => navigator.clipboard?.writeText($('shortcutUrlPreview').textContent.trim()).then(() => showToast('تم النسخ')));
 
-        $('copyKeywordsBtn').addEventListener('click', () => {
-          navigator.clipboard?.writeText('شراء، خصم، مدى، سداد، Apple Pay، Purchase، POS')
-            .then(() => showToast('تم نسخ كلمات الفلتر'))
-            .catch(() => showToast('حدد الكلمات وانسخها يدوياً'));
-        });
-        $('copyUrlPatternBtn').addEventListener('click', () => {
-          const txt = $('shortcutUrlPreview').textContent.trim();
-          navigator.clipboard?.writeText(txt)
-            .then(() => showToast('تم نسخ صيغة الرابط'))
-            .catch(() => showToast('حدد الصيغة وانسخها يدوياً'));
-        });
-
-        const handleJsonExport = () => {
-          downloadFile(`masrofi-backup-${TODAY_STR}.json`, JSON.stringify(state, null, 2), 'application/json');
-          showToast('تم تحميل النسخة الاحتياطية');
-        };
+        const handleJsonExport = () => { downloadFile(`masrofi-backup-${TODAY_STR}.json`, JSON.stringify(state, null, 2), 'application/json'); showToast('تم التحميل'); };
         const handleJsonImport = e => {
-          const file = e.target.files?.[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            try {
-              const data = JSON.parse(String(reader.result));
-              if (!Array.isArray(data.transactions)) throw new Error('invalid');
-              state = normalizeState({ ...data, isDemo: false });
-              saveState();
-              renderAll();
-              showToast('تمت استعادة النسخة الاحتياطية');
-            } catch {
-              showToast('ملف النسخة الاحتياطية غير صالح');
-            }
-          };
-          reader.readAsText(file);
-          e.target.value = '';
+          const f = e.target.files?.[0]; if (!f) return; const r = new FileReader();
+          r.onload = () => { try { const d = JSON.parse(String(r.result)); if (!Array.isArray(d.transactions)) throw 0; state = normalizeState({...d, isDemo:false}); saveState(); renderAll(); showToast('تمت الاستعادة'); } catch { showToast('ملف غير صالح'); } };
+          r.readAsText(f); e.target.value='';
         };
-        $('exportJsonBtn').addEventListener('click', handleJsonExport);
-        $('bannerExportJsonBtn').addEventListener('click', handleJsonExport);
-        $('importJsonInput').addEventListener('change', handleJsonImport);
-        $('bannerImportJsonInput').addEventListener('change', handleJsonImport);
+        $('exportJsonBtn').addEventListener('click', handleJsonExport); $('bannerExportJsonBtn').addEventListener('click', handleJsonExport);
+        $('importJsonInput').addEventListener('change', handleJsonImport); $('bannerImportJsonInput').addEventListener('change', handleJsonImport);
 
-        const clearAction = () => {
-          openConfirm('مسح جميع البيانات؟', 'سيتم حذف جميع العمليات المسجلة والبدء بسجل فارغ. لا يمكن التراجع إلا إذا حفظت نسخة احتياطية.', () => {
-            state.isDemo = false;
-            state.transactions = [];
-            saveState();
-            renderAll();
-            showToast('تم مسح البيانات — جاهز لعملياتك الحقيقية');
-          });
-        };
-        $('clearAllDataBtn').addEventListener('click', clearAction);
-        $('clearSampleQuickBtn').addEventListener('click', clearAction);
-        $('restoreDemoBtn').addEventListener('click', () => {
-          state = defaultDemoData();
-          saveState();
-          selectedMonth = TODAY_STR.slice(0, 7);
-          renderAll();
-          showToast('تم تحميل البيانات التجريبية');
-        });
+        const clearAction = () => openConfirm('مسح جميع البيانات؟', 'سيتم حذف جميع العمليات المسجلة.', () => { state.isDemo=false; state.transactions=[]; saveState(); renderAll(); showToast('تم المسح'); });
+        $('clearAllDataBtn').addEventListener('click', clearAction); $('clearSampleQuickBtn').addEventListener('click', clearAction);
+        $('restoreDemoBtn').addEventListener('click', () => { state = defaultDemoData(); saveState(); renderAll(); showToast('تم تحميل التجريبية'); });
 
-        // Tx Modal
-        $('closeTxModalBtn').addEventListener('click', closeTxModal);
-        $('cancelTxBtn').addEventListener('click', closeTxModal);
-        $('txModal').addEventListener('click', e => { if (e.target === $('txModal')) closeTxModal(); });
-
+        $('closeTxModalBtn').addEventListener('click', closeTxModal); $('cancelTxBtn').addEventListener('click', closeTxModal);
         $('txForm').addEventListener('submit', e => {
-          e.preventDefault();
-          const editId = $('editTxId').value;
-          const merchant = $('fMerchant').value.trim();
-          const category = $('fCategory').value;
-          const payload = {
-            type: $('fType').value,
-            amount: Math.max(0.01, parseFloat($('fAmount').value) || 0),
-            merchant,
-            category,
-            bank: $('fBank').value,
-            method: $('fMethod').value,
-            card: $('fCard').value.trim(),
-            date: $('fDate').value || TODAY_STR,
-            time: $('fTime').value || '',
-            note: $('fNote').value.trim()
-          };
-          if ($('fSaveRule').checked && merchant) {
-            state.customRules[merchant] = category;
-          }
+          e.preventDefault(); const editId = $('editTxId').value;
+          const payload = { type: $('fType').value, amount: Math.max(0.01, parseFloat($('fAmount').value)||0), merchant: $('fMerchant').value.trim(), category: $('fCategory').value, bank: $('fBank').value, method: $('fMethod').value, card: $('fCard').value.trim(), date: $('fDate').value||TODAY_STR, time: $('fTime').value||'', note: $('fNote').value.trim() };
+          if ($('fSaveRule').checked && payload.merchant) state.customRules[payload.merchant] = payload.category;
           if (state.isDemo) state.isDemo = false;
-          if (editId) {
-            const idx = state.transactions.findIndex(t => t.id === editId);
-            if (idx !== -1) state.transactions[idx] = { ...state.transactions[idx], ...payload };
-            showToast('تم تحديث العملية');
-          } else {
-            state.transactions.unshift({
-              id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-              ...payload,
-              source: 'manual',
-              rawHash: ''
-            });
-            selectedMonth = payload.date.slice(0, 7);
-            showToast('تمت إضافة العملية');
-          }
-          saveState();
-          closeTxModal();
-          renderAll();
+          if (editId) { const i = state.transactions.findIndex(t => t.id === editId); if (i !== -1) state.transactions[i] = { ...state.transactions[i], ...payload }; }
+          else state.transactions.unshift({ id: 'tx_'+Date.now(), ...payload, source: 'manual', rawHash: '' });
+          saveState(); closeTxModal(); renderAll(); showToast('تم الحفظ');
         });
+        $('deleteTxBtn').addEventListener('click', () => { const editId = $('editTxId').value; if (!editId) return; openConfirm('حذف العملية؟', 'تأكيد الحذف؟', () => { state.transactions = state.transactions.filter(t => t.id !== editId); saveState(); closeTxModal(); renderAll(); showToast('تم الحذف'); }); });
+        $('confirmCancelBtn').addEventListener('click', () => { $('confirmModal').classList.add('hidden'); confirmCallback = null; });
+        $('confirmOkBtn').addEventListener('click', () => { $('confirmModal').classList.add('hidden'); const cb = confirmCallback; confirmCallback = null; if (cb) cb(); });
 
-        $('deleteTxBtn').addEventListener('click', () => {
-          const editId = $('editTxId').value;
-          if (!editId) return;
-          openConfirm('حذف العملية؟', 'هل أنت متأكد من حذف هذه العملية نهائياً؟', () => {
-            state.transactions = state.transactions.filter(t => t.id !== editId);
-            saveState();
-            closeTxModal();
-            renderAll();
-            showToast('تم حذف العملية');
-          });
-        });
-
-        // Confirm Modal
-        $('confirmCancelBtn').addEventListener('click', () => {
-          $('confirmModal').classList.add('hidden');
-          confirmCallback = null;
-        });
-        $('confirmOkBtn').addEventListener('click', () => {
-          $('confirmModal').classList.add('hidden');
-          const cb = confirmCallback;
-          confirmCallback = null;
-          if (cb) cb();
-        });
-
-        // Re-render charts smoothly on theme switch
-        window.addEventListener('themechange', () => {
-          if (currentTab === 'dashboard') renderDashboard();
-        });
+        const flushOnExit = () => { state.updatedAt = Date.now(); try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} idbSaveState(state); };
+        document.addEventListener('visibilitychange', () => { if (document.hidden) flushOnExit(); });
+        window.addEventListener('pagehide', flushOnExit);
       }
 
-      // ============================================================
-      // 11. PIN LOCK CONTROLLER (Salted SHA-256 + Auto-Lock)
-      // ============================================================
-      let pinBuffer = '';
-      let pinMode = 'unlock'; // 'unlock' | 'create' | 'confirm' | 'verify_disable' | 'verify_change'
-      let pinDraft = '';
-      let pinBannerDismissed = false;
-      let lastHiddenAt = 0;
-
-      function fallbackHash(str) {
-        let h1 = 0xdeadbeef ^ str.length;
-        let h2 = 0x41c6ce57 ^ str.length;
-        for (let i = 0; i < str.length; i++) {
-          const ch = str.charCodeAt(i);
-          h1 = Math.imul(h1 ^ ch, 2654435761);
-          h2 = Math.imul(h2 ^ ch, 1597334677);
-        }
-        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-        return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
-      }
-
+      // PIN lock
+      let pinBuffer = '', pinMode = 'unlock', pinDraft = '', pinBannerDismissed = false, lastHiddenAt = 0;
       async function hashPin(pin, salt) {
         const input = `${salt}::masrofi::${pin}`;
-        if (window.crypto && window.crypto.subtle && window.TextEncoder) {
-          try {
-            const data = new TextEncoder().encode(input);
-            const buf = await crypto.subtle.digest('SHA-256', data);
-            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-          } catch {}
+        if (window.crypto?.subtle && window.TextEncoder) {
+          try { const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input)); return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join(''); } catch {}
         }
-        return 'fb_' + fallbackHash(input);
+        return 'fb_' + simpleHash(input);
       }
-
-      function randomSalt() {
-        if (window.crypto && window.crypto.getRandomValues) {
-          const arr = new Uint8Array(12);
-          crypto.getRandomValues(arr);
-          return Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('');
-        }
-        return Math.random().toString(36).slice(2) + Date.now().toString(36);
-      }
-
-      function updatePinDots(isError = false) {
-        const dots = document.querySelectorAll('#pinDotsWrap .pin-dot');
-        dots.forEach((d, i) => {
-          const filled = i < pinBuffer.length;
-          d.style.background = isError ? 'var(--error)' : filled ? 'var(--primary)' : 'transparent';
-          d.style.borderColor = isError ? 'var(--error)' : filled ? 'var(--primary)' : 'var(--border)';
-          d.style.transform = filled ? 'scale(1.12)' : 'scale(1)';
+      function randomSalt() { return Math.random().toString(36).slice(2) + Date.now().toString(36); }
+      function updatePinDots(err=false) {
+        document.querySelectorAll('#pinDotsWrap .pin-dot').forEach((d,i) => {
+          const f = i < pinBuffer.length;
+          d.style.background = err ? 'var(--error)' : f ? 'var(--primary)' : 'transparent';
+          d.style.borderColor = err ? 'var(--error)' : f ? 'var(--primary)' : 'var(--border)';
         });
       }
-
-      function triggerPinError(msg) {
-        $('pinErrorMsg').textContent = msg;
-        const wrap = $('pinDotsWrap');
-        wrap.classList.remove('pin-shake');
-        void wrap.offsetWidth;
-        wrap.classList.add('pin-shake');
-        updatePinDots(true);
-        setTimeout(() => {
-          pinBuffer = '';
-          updatePinDots(false);
-        }, 420);
-      }
-
+      function triggerPinError(msg) { $('pinErrorMsg').textContent=msg; updatePinDots(true); setTimeout(()=>{ pinBuffer=''; updatePinDots(false); }, 420); }
       function updatePinUi() {
-        const enabled = !!(state.pinLock && state.pinLock.enabled && state.pinLock.hash);
+        const enabled = !!(state.pinLock?.enabled && state.pinLock?.hash);
         $('headerLockBtn').classList.toggle('hidden', !enabled);
         $('pinSetupBanner').classList.toggle('hidden', enabled || pinBannerDismissed);
-
-        const badge = $('pinStatusBadge');
-        if (badge) {
-          badge.textContent = enabled ? 'مفعّل' : 'غير مفعّل';
-          badge.className = enabled
-            ? 'text-xs px-2 py-0.5 rounded-full bg-[var(--success)]/15 text-[var(--success)] font-semibold'
-            : 'text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)] font-medium';
-        }
+        $('pinStatusBadge').textContent = enabled ? 'مفعّل' : 'غير مفعّل';
         $('pinEnableBtn').classList.toggle('hidden', enabled);
         $('pinChangeBtn').classList.toggle('hidden', !enabled);
         $('pinDisableBtn').classList.toggle('hidden', !enabled);
-        const wrap = $('pinAutoLockWrap');
-        if (wrap) {
-          wrap.classList.toggle('hidden', !enabled);
-          wrap.classList.toggle('flex', enabled);
-        }
-        if ($('pinAutoLockSelect')) {
-          $('pinAutoLockSelect').value = String(state.pinLock?.autoLockSec ?? 60);
-        }
+        $('pinAutoLockWrap').classList.toggle('hidden', !enabled);
+        $('pinAutoLockSelect').value = String(state.pinLock?.autoLockSec ?? 60);
       }
-
-      function openPinOverlay(mode) {
-        pinMode = mode;
-        pinBuffer = '';
-        pinDraft = '';
-        $('pinErrorMsg').textContent = '';
-        updatePinDots(false);
-
-        const titles = {
-          unlock: ['مصروفي مقفل', 'أدخل رمز القفل المكوّن من 4 أرقام'],
-          create: ['تعيين رمز قفل جديد', 'اختر رمزاً من 4 أرقام لحماية بياناتك'],
-          confirm: ['تأكيد رمز القفل', 'أعد إدخال نفس الرمز للتأكيد'],
-          verify_disable: ['إلغاء القفل', 'أدخل الرمز الحالي لتأكيد الإلغاء'],
-          verify_change: ['تغيير الرمز السري', 'أدخل الرمز الحالي أولاً']
-        };
-        const [t, s] = titles[mode] || titles.unlock;
-        $('pinScreenTitle').textContent = t;
-        $('pinScreenSub').textContent = s;
-
-        const isUnlock = mode === 'unlock';
-        $('pinCancelBtn').classList.toggle('invisible', isUnlock);
-        $('pinForgotBtn').classList.toggle('hidden', !isUnlock);
-        $('pinLockScreen').classList.remove('hidden');
-      }
-
-      function closePinOverlay() {
-        $('pinLockScreen').classList.add('hidden');
-        pinBuffer = '';
-        pinDraft = '';
-        $('pinErrorMsg').textContent = '';
-      }
-
+      function openPinOverlay(mode) { pinMode=mode; pinBuffer=''; pinDraft=''; $('pinErrorMsg').textContent=''; updatePinDots(false); $('pinCancelBtn').classList.toggle('invisible', mode==='unlock'); $('pinForgotBtn').classList.toggle('hidden', mode!=='unlock'); $('pinLockScreen').classList.remove('hidden'); }
+      function closePinOverlay() { $('pinLockScreen').classList.add('hidden'); pinBuffer=''; pinDraft=''; }
       async function handlePinComplete(entered) {
-        if (pinMode === 'unlock') {
-          const h = await hashPin(entered, state.pinLock.salt);
-          if (h === state.pinLock.hash) {
-            closePinOverlay();
-          } else {
-            triggerPinError('الرمز غير صحيح، حاول مرة أخرى');
-          }
-          return;
-        }
-        if (pinMode === 'create') {
-          pinDraft = entered;
-          pinBuffer = '';
-          pinMode = 'confirm';
-          $('pinErrorMsg').textContent = '';
-          $('pinScreenTitle').textContent = 'تأكيد رمز القفل';
-          $('pinScreenSub').textContent = 'أعد إدخال نفس الرمز للتأكيد';
-          updatePinDots(false);
-          return;
-        }
-        if (pinMode === 'confirm') {
-          if (entered !== pinDraft) {
-            pinDraft = '';
-            pinMode = 'create';
-            $('pinScreenTitle').textContent = 'تعيين رمز قفل جديد';
-            $('pinScreenSub').textContent = 'اختر رمزاً من 4 أرقام لحماية بياناتك';
-            triggerPinError('الرمزان غير متطابقين — أعد المحاولة');
-            return;
-          }
-          const salt = randomSalt();
-          const hash = await hashPin(entered, salt);
-          state.pinLock = {
-            enabled: true,
-            hash,
-            salt,
-            autoLockSec: state.pinLock?.autoLockSec ?? 60
-          };
-          saveState();
-          closePinOverlay();
-          updatePinUi();
-          showToast('تم تفعيل قفل التطبيق برمز PIN بنجاح');
-          return;
-        }
-        if (pinMode === 'verify_disable') {
-          const h = await hashPin(entered, state.pinLock.salt);
-          if (h !== state.pinLock.hash) {
-            triggerPinError('الرمز الحالي غير صحيح');
-            return;
-          }
-          state.pinLock = { enabled: false, hash: '', salt: '', autoLockSec: state.pinLock?.autoLockSec ?? 60 };
-          saveState();
-          closePinOverlay();
-          updatePinUi();
-          showToast('تم إلغاء القفل');
-          return;
-        }
-        if (pinMode === 'verify_change') {
-          const h = await hashPin(entered, state.pinLock.salt);
-          if (h !== state.pinLock.hash) {
-            triggerPinError('الرمز الحالي غير صحيح');
-            return;
-          }
-          openPinOverlay('create');
-        }
+        if (pinMode==='unlock') { if (await hashPin(entered, state.pinLock.salt)===state.pinLock.hash) closePinOverlay(); else triggerPinError('الرمز غير صحيح'); return; }
+        if (pinMode==='create') { pinDraft=entered; pinBuffer=''; pinMode='confirm'; $('pinScreenTitle').textContent='تأكيد الرمز'; updatePinDots(false); return; }
+        if (pinMode==='confirm') { if (entered!==pinDraft) { pinMode='create'; triggerPinError('الرمزان غير متطابقين'); return; } const salt=randomSalt(); state.pinLock={enabled:true,hash:await hashPin(entered,salt),salt,autoLockSec:state.pinLock?.autoLockSec??60}; saveState(); closePinOverlay(); updatePinUi(); showToast('تم تفعيل القفل'); return; }
+        if (pinMode==='verify_disable') { if (await hashPin(entered,state.pinLock.salt)!==state.pinLock.hash) { triggerPinError('الرمز غير صحيح'); return; } state.pinLock={enabled:false,hash:'',salt:'',autoLockSec:60}; saveState(); closePinOverlay(); updatePinUi(); showToast('تم إلغاء القفل'); return; }
+        if (pinMode==='verify_change') { if (await hashPin(entered,state.pinLock.salt)!==state.pinLock.hash) { triggerPinError('الرمز غير صحيح'); return; } openPinOverlay('create'); }
       }
-
-      function pressPinDigit(digit) {
-        if ($('pinLockScreen').classList.contains('hidden')) return;
-        if (pinBuffer.length >= 4) return;
-        $('pinErrorMsg').textContent = '';
-        pinBuffer += digit;
-        updatePinDots(false);
-        if (pinBuffer.length === 4) {
-          const val = pinBuffer;
-          setTimeout(() => handlePinComplete(val), 90);
-        }
-      }
-
       function initPinEvents() {
-        document.querySelectorAll('.pin-key').forEach(btn => {
-          btn.addEventListener('click', () => pressPinDigit(btn.dataset.pinKey));
-        });
-        $('pinBackspaceBtn').addEventListener('click', () => {
-          if (pinBuffer.length > 0) {
-            pinBuffer = pinBuffer.slice(0, -1);
-            updatePinDots(false);
-          }
-        });
-        $('pinCancelBtn').addEventListener('click', () => {
-          if (pinMode !== 'unlock') closePinOverlay();
-        });
-        $('pinForgotBtn').addEventListener('click', () => {
-          openConfirm(
-            'إعادة تعيين التطبيق ومسح الرمز؟',
-            'إذا نسيت رمز القفل، لا يمكن استرجاعه لأنه مشفر. يمكنك مسح البيانات والرمز للبدء من جديد (تقدر تستعيد نسخة احتياطية JSON بعدها).',
-            () => {
-              state = defaultDemoData();
-              saveState();
-              closePinOverlay();
-              updatePinUi();
-              renderAll();
-              showToast('تمت إعادة تعيين التطبيق وإلغاء الرمز');
-            }
-          );
-        });
-        $('pinEnableBtn').addEventListener('click', () => openPinOverlay('create'));
-        $('quickEnablePinBtn').addEventListener('click', () => openPinOverlay('create'));
-        $('dismissPinBannerBtn').addEventListener('click', () => {
-          pinBannerDismissed = true;
-          updatePinUi();
-        });
-        $('pinChangeBtn').addEventListener('click', () => openPinOverlay('verify_change'));
-        $('pinDisableBtn').addEventListener('click', () => openPinOverlay('verify_disable'));
-        $('headerLockBtn').addEventListener('click', () => {
-          if (state.pinLock?.enabled) openPinOverlay('unlock');
-        });
-        $('pinAutoLockSelect').addEventListener('change', e => {
-          if (!state.pinLock) state.pinLock = { enabled: false, hash: '', salt: '', autoLockSec: 60 };
-          state.pinLock.autoLockSec = Number(e.target.value) || 0;
-          saveState();
-          showToast('تم تحديث مدة القفل التلقائي');
-        });
-
-        // Physical keyboard support while lock screen is visible
-        window.addEventListener('keydown', e => {
-          if ($('pinLockScreen').classList.contains('hidden')) return;
-          if (/^[0-9]$/.test(e.key)) pressPinDigit(e.key);
-          else if (e.key === 'Backspace') {
-            pinBuffer = pinBuffer.slice(0, -1);
-            updatePinDots(false);
-          } else if (e.key === 'Escape' && pinMode !== 'unlock') {
-            closePinOverlay();
-          }
-        });
-
-        // Auto-lock when returning from background
-        document.addEventListener('visibilitychange', () => {
-          if (!state.pinLock?.enabled) return;
-          if (document.hidden) {
-            lastHiddenAt = Date.now();
-          } else if (lastHiddenAt > 0) {
-            const elapsedSec = (Date.now() - lastHiddenAt) / 1000;
-            const limit = Number(state.pinLock.autoLockSec ?? 60);
-            if (elapsedSec >= limit) {
-              openPinOverlay('unlock');
-            }
-            lastHiddenAt = 0;
-          }
-        });
+        document.querySelectorAll('.pin-key').forEach(b=>b.addEventListener('click',()=>{ if(pinBuffer.length<4){ pinBuffer+=b.dataset.pinKey; updatePinDots(false); if(pinBuffer.length===4){ const v=pinBuffer; setTimeout(()=>handlePinComplete(v),90); } } }));
+        $('pinBackspaceBtn').addEventListener('click',()=>{ pinBuffer=pinBuffer.slice(0,-1); updatePinDots(false); });
+        $('pinCancelBtn').addEventListener('click',()=>{ if(pinMode!=='unlock') closePinOverlay(); });
+        $('pinForgotBtn').addEventListener('click',()=>openConfirm('إعادة تعيين؟','مسح البيانات والرمز؟',()=>{ state=defaultDemoData(); saveState(); closePinOverlay(); updatePinUi(); renderAll(); }));
+        $('pinEnableBtn').addEventListener('click',()=>openPinOverlay('create'));
+        $('quickEnablePinBtn').addEventListener('click',()=>openPinOverlay('create'));
+        $('dismissPinBannerBtn').addEventListener('click',()=>{ pinBannerDismissed=true; updatePinUi(); });
+        $('pinChangeBtn').addEventListener('click',()=>openPinOverlay('verify_change'));
+        $('pinDisableBtn').addEventListener('click',()=>openPinOverlay('verify_disable'));
+        $('headerLockBtn').addEventListener('click',()=>{ if(state.pinLock?.enabled) openPinOverlay('unlock'); });
+        $('pinAutoLockSelect').addEventListener('change',e=>{ state.pinLock.autoLockSec=Number(e.target.value)||0; saveState(); });
+        document.addEventListener('visibilitychange',()=>{ if(!state.pinLock?.enabled) return; if(document.hidden) lastHiddenAt=Date.now(); else if(lastHiddenAt && (Date.now()-lastHiddenAt)/1000 >= (state.pinLock.autoLockSec??60)){ openPinOverlay('unlock'); lastHiddenAt=0; } });
       }
 
-      function updateLiveShortcutUrl() {
-        const el = $('shortcutUrlPreview');
-        if (!el) return;
-        if (/^https?:$/.test(location.protocol) && location.hostname && !location.hostname.includes('localhost')) {
-          el.textContent = `${location.origin}${location.pathname}#sms=[URL Encoded Text]`;
-        }
+      // Hash SMS receiver
+      const hashMatch = (window.location.hash || '').match(/sms=([^&]+)/i);
+      if (hashMatch) {
+        try {
+          const decoded = decodeURIComponent(hashMatch[1].replace(/\+/g, ' '));
+          const p = parseSingleSms(decoded);
+          if (p.status === 'ok') { parsedQueue = [p]; currentTab = 'sms'; }
+        } catch {}
       }
 
-      // Boot
-      renderSupportedBanks();
-      initEvents();
-      initPinEvents();
-      updateLiveShortcutUrl();
-      checkIncomingUrlSms();
-      updateStorageBanner();
-      updatePinUi();
-      renderAll();
-      if (state.pinLock?.enabled) {
-        openPinOverlay('unlock');
-      }
-      hydrateFromIdbIfNeeded().then(() => {
-        updatePinUi();
-        if (state.pinLock?.enabled && $('pinLockScreen').classList.contains('hidden')) {
-          openPinOverlay('unlock');
-        }
-      });
+      renderSupportedBanks(); initEvents(); initPinEvents(); updateStorageBanner(); updatePinUi(); renderAll();
+      if (state.pinLock?.enabled) openPinOverlay('unlock');
+      hydrateFromIdbIfNeeded().then(() => { updatePinUi(); });
     })();
   </script>
-
   <script>
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
     }
   </script>
 </body>
