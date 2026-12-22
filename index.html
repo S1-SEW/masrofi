@@ -118,16 +118,20 @@
         </div>
       </div>
 
-      <!-- Month Switcher -->
+      <!-- Month / Cycle Switcher -->
       <div class="flex items-center gap-1 bg-[var(--card)] border border-[var(--border)] rounded-xl px-1.5 py-1 shrink-0">
-        <button id="prevMonthBtn" type="button" aria-label="الشهر السابق"
+        <button id="prevMonthBtn" type="button" aria-label="الفترة السابقة"
           class="w-7 h-7 rounded-lg flex items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] transition">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
         </button>
         <span id="monthLabel" class="text-xs font-semibold px-2 min-w-[84px] text-center tabular whitespace-nowrap">ديسمبر 2026</span>
-        <button id="nextMonthBtn" type="button" aria-label="الشهر التالي"
+        <button id="nextMonthBtn" type="button" aria-label="الفترة التالية"
           class="w-7 h-7 rounded-lg flex items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] transition">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button id="cycleModeBtn" type="button"
+          class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-[11px] font-semibold hover:opacity-85 transition whitespace-nowrap">
+          تقويمي
         </button>
       </div>
 
@@ -242,11 +246,11 @@
 
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-1.5">
           <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
-            <span>مصروف الشهر</span>
+            <span>مصروف الفترة</span>
             <span id="kpiMonthCount" class="tabular">0 عمليات</span>
           </div>
           <div class="text-xl sm:text-2xl font-bold tabular text-[var(--foreground)]"><span id="kpiMonthAmount">0</span> <span class="text-xs font-medium text-[var(--muted-foreground)]">ر.س</span></div>
-          <div id="kpiMonthDeposits" class="text-xs text-[var(--success)] tabular font-medium">إيداعات الشهر: 0 ر.س</div>
+          <div id="kpiMonthDeposits" class="text-xs text-[var(--success)] tabular font-medium">إيداعات الفترة: 0 ر.س</div>
         </div>
 
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-1.5">
@@ -266,7 +270,7 @@
             <span class="tabular" id="kpiDailyTarget">الهدف: —</span>
           </div>
           <div class="text-xl sm:text-2xl font-bold tabular text-[var(--foreground)]"><span id="kpiDailyAvg">0</span> <span class="text-xs font-medium text-[var(--muted-foreground)]">ر.س</span></div>
-          <div id="kpiProjected" class="text-xs text-[var(--muted-foreground)] tabular">المتوقع للشهر: —</div>
+          <div id="kpiProjected" class="text-xs text-[var(--muted-foreground)] tabular">المتوقع للفترة: —</div>
         </div>
       </div>
 
@@ -295,7 +299,7 @@
         <div class="lg:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 min-w-0">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <h2 class="text-sm font-bold">الصرف اليومي خلال الشهر</h2>
+              <h2 class="text-sm font-bold">الصرف اليومي خلال الفترة</h2>
               <p class="text-xs text-[var(--muted-foreground)]" id="dailyChartHint">اضغط أو مرر على أي يوم لعرض التفاصيل</p>
             </div>
             <div class="text-xs font-semibold tabular text-[var(--foreground)] bg-[var(--secondary)] px-2.5 py-1 rounded-lg" id="dailyPeakBadge">أعلى يوم: —</div>
@@ -325,7 +329,7 @@
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 min-w-0">
           <div class="flex items-center justify-between">
             <h2 class="text-sm font-bold">الصرف حسب البنك / المحفظة</h2>
-            <span class="text-xs text-[var(--muted-foreground)]">هذا الشهر</span>
+            <span class="text-xs text-[var(--muted-foreground)]">هذه الفترة</span>
           </div>
           <div id="bankBreakdownList" class="space-y-3"></div>
         </div>
@@ -343,7 +347,7 @@
           </div>
           <div class="flex items-center gap-2 flex-wrap">
             <select id="txScope" class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-2.5 py-2 text-xs focus:outline-none">
-              <option value="month">هذا الشهر</option>
+              <option value="month">هذه الفترة</option>
               <option value="today">اليوم فقط</option>
               <option value="week">آخر 7 أيام</option>
               <option value="all">كل الفترات</option>
@@ -432,8 +436,8 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-sm font-bold">الميزانية الشهرية الإجمالية</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">إيداعات الشهر تُضاف تلقائياً إلى رصيد الميزانية المتاح للشهر، والاستردادات تُخصم من المصروف</p>
+            <h2 class="text-sm font-bold">الميزانية الإجمالية للفترة</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">في وضع دورة الراتب تبدأ كل دورة بإيداع الراتب وتُضاف الميزانية الأساسية والمتبقي المرحّل من الدورة السابقة</p>
           </div>
           <div class="flex items-center gap-2">
             <input id="monthlyBudgetInput" type="number" min="100" step="100"
@@ -443,7 +447,7 @@
               class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">حفظ</button>
           </div>
         </div>
-        <div id="budgetOverviewStats" class="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-1"></div>
+        <div id="budgetOverviewStats" class="grid grid-cols-2 sm:grid-cols-6 gap-3 pt-1"></div>
         <div class="w-full h-2.5 rounded-full bg-[var(--secondary)] overflow-hidden">
           <div id="totalBudgetProgressBar" class="h-full rounded-full transition-all duration-300"></div>
         </div>
@@ -576,7 +580,7 @@
             <label for="fType" class="text-[var(--muted-foreground)] font-medium">النوع</label>
             <select id="fType" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2 focus:outline-none">
               <option value="expense">مصروف / خصم / سحب</option>
-              <option value="deposit">إيداع / دخل (يُضاف للميزانية)</option>
+              <option value="deposit">إيداع / دخل (يبدأ دورة راتب)</option>
               <option value="refund">استرداد / عكس عملية</option>
             </select>
           </div>
@@ -928,6 +932,8 @@
       let state = loadState();
       let currentTab = 'dashboard';
       let selectedMonth = TODAY_STR.slice(0, 7);
+      let cycleMode = 'calendar'; // 'calendar' | 'salary'
+      let selectedCycleIndex = 0;
       let txFilters = { search: '', scope: 'month', type: 'all', bank: 'all', category: 'all' };
       let parsedQueue = [];
 
@@ -1163,7 +1169,121 @@
           .sort((a, b) => (b.date + ' ' + (b.time || '')).localeCompare(a.date + ' ' + (a.time || '')));
       }
 
+      function getSalaryCycles() {
+        const deposits = state.transactions
+          .filter(t => t.type === 'deposit' && t.date)
+          .sort((a, b) => (a.date + ' ' + (a.time || '00:00')).localeCompare(b.date + ' ' + (b.time || '00:00')));
+
+        if (!deposits.length) return [];
+
+        const sortedAll = [...state.transactions].sort((a, b) =>
+          (a.date + ' ' + (a.time || '00:00')).localeCompare(b.date + ' ' + (b.time || '00:00'))
+        );
+
+        let carry = 0;
+        const baseBudget = Number(state.monthlyBudget) || 6000;
+
+        return deposits.map((dep, idx) => {
+          const start = dep.date;
+          const nextDep = deposits[idx + 1];
+          const end = nextDep ? nextDep.date : '9999-12-31';
+
+          const txs = sortedAll.filter(t => {
+            if (t.id === dep.id) return false;
+            if (t.date < start) return false;
+            if (nextDep && t.date >= end) return false;
+            return true;
+          });
+
+          const extraDeposits = txs
+            .filter(t => t.type === 'deposit')
+            .reduce((s, t) => s + Math.abs(Number(t.amount) || 0), 0);
+
+          const netSpend = txs.reduce((s, t) => s + expenseImpact(t), 0);
+          const carryoverIn = carry;
+          const openingBudget = baseBudget + carryoverIn + extraDeposits;
+          const remaining = openingBudget - netSpend;
+
+          const cycle = {
+            index: idx,
+            label: nextDep ? `${fmtDateDMY(start)} ← ${fmtDateDMY(nextDep.date)}` : `من ${fmtDateDMY(start)}`,
+            start,
+            end: nextDep ? nextDep.date : TODAY_STR,
+            salaryAmount: Math.abs(Number(dep.amount) || 0),
+            extraDeposits,
+            baseBudget,
+            carryoverIn,
+            openingBudget,
+            netSpend,
+            remaining,
+            txs: [...txs].sort((a, b) => (b.date + ' ' + (b.time || '')).localeCompare(a.date + ' ' + (a.time || '')))
+          };
+
+          carry = remaining;
+          return cycle;
+        });
+      }
+
       function computeSummary(ym = selectedMonth) {
+        if (cycleMode === 'salary') {
+          const cycles = getSalaryCycles();
+          if (cycles.length) {
+            const idx = Math.max(0, Math.min(selectedCycleIndex, cycles.length - 1));
+            selectedCycleIndex = idx;
+            const c = cycles[idx];
+            const todayTxs = state.transactions.filter(t => t.date === TODAY_STR);
+            const todaySpend = todayTxs.reduce((s, t) => s + expenseImpact(t), 0);
+
+            const startMs = new Date(c.start).getTime();
+            const endMs = new Date(c.end === '9999-12-31' ? TODAY_STR : c.end).getTime();
+            const totalDays = Math.max(1, Math.round((endMs - startMs) / 86400000) || 30);
+            const elapsedDays = Math.max(1, Math.min(totalDays, Math.ceil((Date.now() - startMs) / 86400000)));
+            const dailyAvg = c.netSpend / elapsedDays;
+            const projected = dailyAvg * totalDays;
+
+            const effectiveBudget = Math.max(1, c.openingBudget);
+            const remaining = c.remaining;
+            const pct = Math.max(0, (c.netSpend / effectiveBudget) * 100);
+            const dailyTarget = effectiveBudget / totalDays;
+
+            const byCat = {};
+            const byBank = {};
+            const byDay = Array(totalDays).fill(0);
+
+            c.txs.forEach(t => {
+              if (t.type === 'deposit') return;
+              const val = expenseImpact(t);
+              byCat[t.category] = (byCat[t.category] || 0) + val;
+              byBank[t.bank || 'غير محدد'] = (byBank[t.bank || 'غير محدد'] || 0) + val;
+              const dayOffset = Math.floor((new Date(t.date).getTime() - startMs) / 86400000);
+              if (dayOffset >= 0 && dayOffset < totalDays) byDay[dayOffset] += Math.max(0, val);
+            });
+
+            return {
+              monthTxs: c.txs,
+              todayTxs,
+              monthSpend: c.netSpend,
+              monthDeposits: c.salaryAmount + c.extraDeposits,
+              monthRefunds: c.txs.filter(t => t.type === 'refund').reduce((s, t) => s + Math.abs(Number(t.amount) || 0), 0),
+              todaySpend,
+              totalDays,
+              elapsedDays,
+              dailyAvg,
+              projected,
+              baseBudget: c.baseBudget,
+              carryoverIn: c.carryoverIn,
+              effectiveBudget,
+              remaining,
+              pct,
+              dailyTarget,
+              byCat,
+              byBank,
+              byDay,
+              cycleLabel: c.label
+            };
+          }
+        }
+
         const monthTxs = getMonthTransactions(ym);
         const todayTxs = state.transactions.filter(t => t.date === TODAY_STR);
 
@@ -1197,8 +1317,9 @@
 
         return {
           monthTxs, todayTxs, monthSpend, monthDeposits, monthRefunds, todaySpend,
-          totalDays, elapsedDays, dailyAvg, projected, baseBudget, effectiveBudget,
-          remaining, pct, dailyTarget, byCat, byBank, byDay
+          totalDays, elapsedDays, dailyAvg, projected, baseBudget, carryoverIn: 0,
+          effectiveBudget, remaining, pct, dailyTarget, byCat, byBank, byDay,
+          cycleLabel: formatMonthLabel(ym)
         };
       }
 
@@ -1228,7 +1349,7 @@
 
         $('kpiMonthAmount').textContent = fmtMoney(s.monthSpend);
         $('kpiMonthCount').textContent = `${s.monthTxs.length} عملية`;
-        $('kpiMonthDeposits').textContent = `إيداعات الشهر: +${fmtMoney(s.monthDeposits)} ر.س`;
+        $('kpiMonthDeposits').textContent = `إيداعات الفترة: +${fmtMoney(s.monthDeposits)} ر.س`;
 
         $('kpiRemainingAmount').textContent = fmtMoney(s.remaining);
         $('kpiRemainingAmount').style.color = s.remaining < 0 ? 'var(--error)' : 'var(--foreground)';
@@ -1239,7 +1360,7 @@
 
         $('kpiDailyAvg').textContent = fmtMoney(s.dailyAvg);
         $('kpiDailyTarget').textContent = `الهدف: ${fmtMoney(s.dailyTarget)}`;
-        $('kpiProjected').textContent = `المتوقع للشهر: ${fmtMoney(s.projected)} ر.س`;
+        $('kpiProjected').textContent = `المتوقع للفترة: ${fmtMoney(s.projected)} ر.س`;
 
         renderDailyBarChart(s);
         renderDonutChart(s);
@@ -1280,7 +1401,7 @@
         </svg>`;
         cont.querySelectorAll('.day-bar').forEach(g => {
           g.addEventListener('click', () => {
-            $('dailyChartHint').textContent = `يوم ${g.dataset.day} ${formatMonthLabel(selectedMonth)}: ${fmtMoney(Number(g.dataset.val))} ر.س`;
+            $('dailyChartHint').textContent = `يوم ${g.dataset.day} (${s.cycleLabel}): ${fmtMoney(Number(g.dataset.val))} ر.س`;
           });
         });
       }
@@ -1290,7 +1411,7 @@
         const entries = Object.entries(s.byCat).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
         const total = entries.reduce((sum, [, v]) => sum + v, 0);
         if (!entries.length || total <= 0) {
-          cont.innerHTML = `<div class="py-10 text-center text-xs text-[var(--muted-foreground)]">لا توجد مصاريف مسجلة في هذا الشهر</div>`;
+          cont.innerHTML = `<div class="py-10 text-center text-xs text-[var(--muted-foreground)]">لا توجد مصاريف مسجلة في هذه الفترة</div>`;
           return;
         }
         const R = 58, stroke = 18, C = 2 * Math.PI * R;
@@ -1362,7 +1483,7 @@
       function renderBankBreakdown(byBank, total) {
         const cont = $('bankBreakdownList');
         const entries = Object.entries(byBank).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
-        if (!entries.length) { cont.innerHTML = `<div class="py-6 text-center text-xs text-[var(--muted-foreground)]">لا توجد بيانات بنوك هذا الشهر</div>`; return; }
+        if (!entries.length) { cont.innerHTML = `<div class="py-6 text-center text-xs text-[var(--muted-foreground)]">لا توجد بيانات بنوك هذه الفترة</div>`; return; }
         cont.innerHTML = entries.map(([bank, val], idx) => {
           const pct = Math.round((val / total) * 100);
           return `<div class="space-y-1">
@@ -1385,10 +1506,17 @@
         }">${escapeHtml(c.name)}</button>`).join('');
         $('txCategoryChips').querySelectorAll('[data-chip-cat]').forEach(btn => btn.addEventListener('click', () => { txFilters.category = btn.dataset.chipCat; renderTransactionsTab(); }));
 
+        const summary = computeSummary(selectedMonth);
         const now = new Date(TODAY_STR);
         const q = txFilters.search.trim().toLowerCase();
         const filtered = state.transactions.filter(t => {
-          if (txFilters.scope === 'month' && !(t.date || '').startsWith(selectedMonth)) return false;
+          if (txFilters.scope === 'month') {
+            if (cycleMode === 'salary' && getSalaryCycles().length) {
+              if (!summary.monthTxs.some(mt => mt.id === t.id)) return false;
+            } else if (!(t.date || '').startsWith(selectedMonth)) {
+              return false;
+            }
+          }
           if (txFilters.scope === 'today' && t.date !== TODAY_STR) return false;
           if (txFilters.scope === 'week') { const diff = (now - new Date(t.date)) / 86400000; if (diff < 0 || diff > 6) return false; }
           if (txFilters.type !== 'all' && t.type !== txFilters.type) return false;
@@ -1460,10 +1588,11 @@
         $('totalBudgetProgressBar').style.background = barColor;
         $('budgetOverviewStats').innerHTML = `
           <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-xs text-[var(--muted-foreground)]">الميزانية الأساسية</div><div class="text-sm font-bold tabular mt-0.5">${fmtMoney(s.baseBudget)} ر.س</div></div>
-          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-xs text-[var(--muted-foreground)]">إيداعات الشهر</div><div class="text-sm font-bold tabular mt-0.5 text-[var(--success)]">+${fmtMoney(s.monthDeposits)} ر.س</div></div>
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-xs text-[var(--muted-foreground)]">مرحّل من السابقة</div><div class="text-sm font-bold tabular mt-0.5" style="color:${s.carryoverIn<0?'var(--error)':'var(--success)'}">${s.carryoverIn>=0?'+':''}${fmtMoney(s.carryoverIn)} ر.س</div></div>
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-xs text-[var(--muted-foreground)]">إيداعات الفترة</div><div class="text-sm font-bold tabular mt-0.5 text-[var(--success)]">+${fmtMoney(s.monthDeposits)} ر.س</div></div>
           <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-xs text-[var(--muted-foreground)]">إجمالي المتاح</div><div class="text-sm font-bold tabular mt-0.5">${fmtMoney(s.effectiveBudget)} ر.س</div></div>
           <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-xs text-[var(--muted-foreground)]">صافي المصروف</div><div class="text-sm font-bold tabular mt-0.5">${fmtMoney(s.monthSpend)} ر.س</div></div>
-          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] col-span-2 sm:col-span-1"><div class="text-xs text-[var(--muted-foreground)]">المتبقي</div><div class="text-sm font-bold tabular mt-0.5" style="color:${s.remaining<0?'var(--error)':'var(--success)'}">${fmtMoney(s.remaining)} ر.س</div></div>
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-xs text-[var(--muted-foreground)]">المتبقي</div><div class="text-sm font-bold tabular mt-0.5" style="color:${s.remaining<0?'var(--error)':'var(--success)'}">${fmtMoney(s.remaining)} ر.س</div></div>
         `;
         $('categoryBudgetsList').innerHTML = CATEGORIES.filter(c => c.id !== 'income').map(cat => {
           const spent = Math.max(0, s.byCat[cat.id] || 0);
@@ -1495,7 +1624,16 @@
       }
 
       function renderAll() {
-        $('monthLabel').textContent = formatMonthLabel(selectedMonth);
+        const cycles = getSalaryCycles();
+        if (cycleMode === 'salary' && !cycles.length) {
+          cycleMode = 'calendar';
+        }
+        $('cycleModeBtn').textContent = cycleMode === 'salary' ? 'راتب' : 'تقويمي';
+        const summaryForLabel = computeSummary(selectedMonth);
+        $('monthLabel').textContent = cycleMode === 'salary'
+          ? (summaryForLabel.cycleLabel || 'دورة الراتب')
+          : formatMonthLabel(selectedMonth);
+
         $('sampleBanner').classList.toggle('hidden', !state.isDemo || state.transactions.length === 0);
         updateNavStyles();
         if (currentTab === 'dashboard') renderDashboard();
@@ -1546,8 +1684,47 @@
 
       function initEvents() {
         document.querySelectorAll('.nav-tab, .m-nav-tab, [data-goto]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab || btn.dataset.goto)));
-        $('prevMonthBtn').addEventListener('click', () => { const [y,m]=selectedMonth.split('-').map(Number); const d=new Date(y,m-2,1); selectedMonth=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; renderAll(); });
-        $('nextMonthBtn').addEventListener('click', () => { const [y,m]=selectedMonth.split('-').map(Number); const d=new Date(y,m,1); selectedMonth=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; renderAll(); });
+
+        $('cycleModeBtn').addEventListener('click', () => {
+          const cycles = getSalaryCycles();
+          if (cycleMode === 'calendar') {
+            if (!cycles.length) {
+              showToast('أضف عملية إيداع (راتب) أولاً لتفعيل دورات الراتب');
+              return;
+            }
+            cycleMode = 'salary';
+            selectedCycleIndex = cycles.length - 1;
+          } else {
+            cycleMode = 'calendar';
+          }
+          renderAll();
+        });
+
+        $('prevMonthBtn').addEventListener('click', () => {
+          if (cycleMode === 'salary') {
+            selectedCycleIndex = Math.max(0, selectedCycleIndex - 1);
+            renderAll();
+            return;
+          }
+          const [y,m]=selectedMonth.split('-').map(Number);
+          const d=new Date(y,m-2,1);
+          selectedMonth=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+          renderAll();
+        });
+
+        $('nextMonthBtn').addEventListener('click', () => {
+          if (cycleMode === 'salary') {
+            const cycles = getSalaryCycles();
+            selectedCycleIndex = Math.min(Math.max(0, cycles.length - 1), selectedCycleIndex + 1);
+            renderAll();
+            return;
+          }
+          const [y,m]=selectedMonth.split('-').map(Number);
+          const d=new Date(y,m,1);
+          selectedMonth=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+          renderAll();
+        });
+
         $('headerAddBtn').addEventListener('click', () => openTxModal(null));
         $('quickManualBtn').addEventListener('click', () => openTxModal(null));
         $('headerSmsBtn').addEventListener('click', () => switchTab('sms'));
@@ -1561,6 +1738,9 @@
           if (p.status === 'ignored') { showToast(p.reason); return; }
           if (state.isDemo) state.isDemo = false;
           state.transactions.unshift({ id: 'tx_'+Date.now(), type: p.type, amount: p.amount, merchant: p.merchant, category: p.category, bank: p.bank, method: p.method, card: p.card, date: p.date, time: p.time, note: p.note, source: 'sms', rawHash: p.rawHash });
+          if (p.type === 'deposit' && cycleMode === 'salary') {
+            selectedCycleIndex = Math.max(0, getSalaryCycles().length - 1);
+          }
           saveState(); $('quickSmsInput').value = ''; renderAll();
           showToast(p.type === 'deposit' ? `تمت إضافة إيداع للميزانية: +${fmtMoney(p.amount)} ر.س` : `تمت الإضافة: ${p.merchant} (${fmtMoney(p.amount)} ر.س)`);
         });
@@ -1585,6 +1765,9 @@
           const chosen = parsedQueue.filter(x => x.status === 'ok' && x.selected); if (!chosen.length) return;
           if (state.isDemo) state.isDemo = false;
           chosen.forEach((p, i) => state.transactions.unshift({ id: 'tx_'+Date.now()+'_'+i, type: p.type, amount: Number(p.amount)||0, merchant: p.merchant.trim()||'متجر غير محدد', category: p.category, bank: p.bank, method: p.method, card: p.card, date: p.date, time: p.time, note: p.note, source: 'sms', rawHash: p.rawHash }));
+          if (chosen.some(p => p.type === 'deposit') && cycleMode === 'salary') {
+            selectedCycleIndex = Math.max(0, getSalaryCycles().length - 1);
+          }
           saveState(); parsedQueue=[]; $('smsTextarea').value=''; showToast(`تمت إضافة ${chosen.length} عمليات`); switchTab('dashboard');
         });
 
@@ -1606,6 +1789,8 @@
 
         const clearAction = () => openConfirm('مسح جميع البيانات؟', 'سيتم حذف جميع العمليات المسجلة ولن تعود البيانات التجريبية تلقائياً.', () => {
           state = emptyState(state.pinLock, state.customRules);
+          cycleMode = 'calendar';
+          selectedCycleIndex = 0;
           setClearedByUser(true);
           try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
           idbSaveState(state);
@@ -1631,6 +1816,9 @@
           if (state.isDemo) state.isDemo = false;
           if (editId) { const i = state.transactions.findIndex(t => t.id === editId); if (i !== -1) state.transactions[i] = { ...state.transactions[i], ...payload }; }
           else state.transactions.unshift({ id: 'tx_'+Date.now(), ...payload, source: 'manual', rawHash: '' });
+          if (payload.type === 'deposit' && cycleMode === 'salary') {
+            selectedCycleIndex = Math.max(0, getSalaryCycles().length - 1);
+          }
           saveState(); closeTxModal(); renderAll(); showToast('تم الحفظ');
         });
         $('deleteTxBtn').addEventListener('click', () => { const editId = $('editTxId').value; if (!editId) return; openConfirm('حذف العملية؟', 'تأكيد الحذف؟', () => { state.transactions = state.transactions.filter(t => t.id !== editId); saveState(); closeTxModal(); renderAll(); showToast('تم الحذف'); }); });
